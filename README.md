@@ -19,7 +19,7 @@ Registra incidencias, conversa con soporte y decide quién puede acceder a cada 
   <img src="assets/readme-badges/sql-server.svg" alt="SQL Server · ejercicio independiente">
 </p>
 
-[Demostración](#demo) · [Capturas](#capturas) · [Quick Start](#quick-start) · [Arquitectura](#arquitectura) · [Pruebas](#resultados-de-pruebas) · [Entregables](#entregables)
+[Demostración](#demo) · [Capturas](#capturas) · [Quick Start](#quick-start) · [Arquitectura](#arquitectura) · [Grafo del código](#grafo) · [Pruebas](#resultados-de-pruebas) · [Entregables](#entregables)
 
 <p><strong>183 pruebas automatizadas aprobadas</strong><br>
 137 .NET · 46 Angular · 13 operaciones API · 9 diagramas interactivos</p>
@@ -30,9 +30,9 @@ Registra incidencias, conversa con soporte y decide quién puede acceder a cada 
 
 ## 🎬 Demostración
 
-[![Ver demostración del Helpdesk: dashboard y recorrido de una incidencia en 1 minuto y 19 segundos](assets/portada-video.png)](assets/tecnova-demo-optimizada.mp4)
+https://github.com/user-attachments/assets/ba6f8cc6-de94-4163-a58d-054d0184dab6
 
-**[Abrir video · 1:19](assets/tecnova-demo-optimizada.mp4)** · Si el visor no lo reproduce, descarga el MP4.
+**1:19 · Sin sonido.** Si el reproductor no está disponible, [abre o descarga el MP4 original](assets/tecnova-demo-optimizada.mp4).
 
 Una incidencia de conectividad en recepción, de principio a fin: el solicitante la registra, concede acceso a soporte, conversa y conserva el historial después de retirar ese acceso. La demo usa datos sintéticos.
 
@@ -176,15 +176,89 @@ Si escoges otro puerto API, cambia también el origen del proxy. En modo manual,
 
 ## Arquitectura
 
-[![Mapa general: solicitante o soporte, Angular, API ASP.NET Core y persistencia EF Core con SQLite](docs/architecture/atlas/general.svg)](docs/architecture/atlas/general.html)
+![Mapa general: solicitante o soporte, Angular, API ASP.NET Core y persistencia EF Core con SQLite](docs/architecture/atlas/general.svg)
 
-**[Explorar los nueve diagramas Archify](docs/architecture/atlas/index.html)** · [Decisiones backend](docs/backend-decisions.md) · [Notas Angular](docs/frontend-notes.md). Si GitHub muestra el HTML como texto, abre el visor desde el clon.
+**Mapa general:** [Ver SVG](docs/architecture/atlas/general.svg) · [Abrir visor HTML](docs/architecture/atlas/general.html) · [Ver fuente JSON](docs/architecture/atlas/general.json)
 
 - **Clean Architecture.** La API adapta HTTP; Application coordina casos de uso; Domain protege las reglas; Infrastructure conecta EF Core con SQLite. Domain no depende de los adaptadores.
 - **CQRS, MediatR y FluentValidation.** Consultas y comandos tienen responsabilidades distintas. MediatR despacha los casos de uso y FluentValidation comprueba las entradas antes de ejecutarlos.
 - **Angular.** Los contenedores coordinan navegación, estado y HTTP. Los componentes de presentación reutilizan tabla, paginación, tarjetas de métricas y partes de la conversación.
 
 [Contrato de las 13 operaciones](docs/architecture/README.md#contrato-http) · [Swagger local](http://127.0.0.1:5080/swagger/)
+
+### Galería Archify
+
+**[Abrir el atlas de nueve diagramas](docs/architecture/atlas/index.html)** · [Decisiones backend](docs/backend-decisions.md) · [Notas Angular](docs/frontend-notes.md)
+
+Los SVG se pueden consultar sin abrir el visor. Si GitHub muestra el HTML como código, abre el archivo `.html` en el navegador desde el clon.
+
+<details>
+<summary>Backend y dominio · capas, CQRS y estados</summary>
+
+**Capas y dependencias.** Las flechas muestran referencias de código, no tráfico en ejecución.
+
+![Dependencias entre API, Application, Domain e Infrastructure](docs/architecture/atlas/capas.svg)
+
+[Ver SVG](docs/architecture/atlas/capas.svg) · [Abrir visor HTML](docs/architecture/atlas/capas.html) · [Ver fuente JSON](docs/architecture/atlas/capas.json)
+
+**Secuencia CQRS.** Sigue un cambio de estado desde Angular hasta la confirmación de la escritura.
+
+![Secuencia de un cambio de estado: petición HTTP, pipeline MediatR, reglas de dominio y confirmación en SQLite](docs/architecture/atlas/cqrs.svg)
+
+[Ver SVG](docs/architecture/atlas/cqrs.svg) · [Abrir visor HTML](docs/architecture/atlas/cqrs.html) · [Ver fuente JSON](docs/architecture/atlas/cqrs.json)
+
+**Ciclo del ticket.** Muestra las transiciones válidas y por qué un ticket cerrado no se reabre.
+
+![Transiciones de Open a InProgress, Resolved y Closed, con retorno de Resolved a InProgress](docs/architecture/atlas/ciclo.svg)
+
+[Ver SVG](docs/architecture/atlas/ciclo.svg) · [Abrir visor HTML](docs/architecture/atlas/ciclo.html) · [Ver fuente JSON](docs/architecture/atlas/ciclo.json)
+
+</details>
+
+<details>
+<summary>Seguridad · JWT y colaboración con soporte</summary>
+
+**JWT y autorización.** Separa el inicio de sesión válido de la visibilidad del ticket y del permiso para actuar.
+
+![Ruta protegida que distingue JWT válido, cuenta habilitada, ticket visible y permiso para la acción](docs/architecture/atlas/autorizacion.svg)
+
+[Ver SVG](docs/architecture/atlas/autorizacion.svg) · [Abrir visor HTML](docs/architecture/atlas/autorizacion.html) · [Ver fuente JSON](docs/architecture/atlas/autorizacion.json)
+
+**Colaboración con soporte.** Conceder y revocar acceso no cambia la propiedad ni borra los comentarios.
+
+![Secuencia de concesión, comentario de soporte, retirada del acceso y posterior rechazo de lectura](docs/architecture/atlas/colaboracion.svg)
+
+[Ver SVG](docs/architecture/atlas/colaboracion.svg) · [Abrir visor HTML](docs/architecture/atlas/colaboracion.html) · [Ver fuente JSON](docs/architecture/atlas/colaboracion.json)
+
+</details>
+
+<details>
+<summary>Interfaz y persistencia · Angular y SQLite</summary>
+
+**Composición de Angular.** Distingue los contenedores que coordinan casos de uso de las piezas de presentación que reutilizan.
+
+![Dashboard y bandeja comparten la tabla; el detalle compone el hilo y el formulario de comentarios](docs/architecture/atlas/angular.svg)
+
+[Ver SVG](docs/architecture/atlas/angular.svg) · [Abrir visor HTML](docs/architecture/atlas/angular.html) · [Ver fuente JSON](docs/architecture/atlas/angular.json)
+
+**Modelo entidad–relación de SQLite.** Es el esquema del Helpdesk, no el del ejercicio independiente de SQL Server.
+
+![Modelo relacional SQLite con usuarios, tickets, comentarios y transiciones de estado](docs/architecture/atlas/modelo-er.svg)
+
+[Ver SVG](docs/architecture/atlas/modelo-er.svg) · [Abrir visor HTML](docs/architecture/atlas/modelo-er.html) · [Ver fuente JSON](docs/architecture/atlas/modelo-er.json)
+
+</details>
+
+<details>
+<summary>Logística · propuesta, no implementación</summary>
+
+**Incidencias por entregas fallidas.** Muestra la consulta de solo lectura al portal Java mediante un adaptador, sin asumir un contrato ya acordado.
+
+![Arquitectura propuesta con mesa de operación, API de incidencias, registro local y adaptador de consulta al portal Java](docs/architecture/atlas/logistica.svg)
+
+[Ver SVG](docs/architecture/atlas/logistica.svg) · [Abrir visor HTML](docs/architecture/atlas/logistica.html) · [Ver fuente JSON](docs/architecture/atlas/logistica.json)
+
+</details>
 
 <details>
 <summary>Ejemplo HTTP: crear y filtrar tickets</summary>
@@ -201,6 +275,18 @@ Authorization: Bearer <token-local>
 ```
 
 </details>
+
+<a name="grafo"></a>
+
+## Exploración del código · Graphify
+
+Archify explica cómo está diseñada la solución. Graphify muestra las relaciones que detecta entre los símbolos de la implementación: un punto representa un símbolo, una línea representa una relación y el color identifica su comunidad.
+
+[![Grafo real de Tecnova: 810 nodos conectados y agrupados por comunidad](docs/architecture/graphify/grafo.png)](docs/architecture/graphify/grafo.png)
+
+**159 archivos analizados · 810 nodos · 2.069 relaciones · 44 comunidades.** El corpus comprende C# de producción y TypeScript de la aplicación, cotejados con la revisión publicada. Se excluyeron pruebas, migraciones, seeding, ejemplos OpenAPI, documentación y dependencias. Una relación inferida no demuestra una llamada en ejecución.
+
+**[Explorador interactivo sin conexión](docs/architecture/graphify/explorar.html)** · Desde el clon, abre el HTML en tu navegador: filtra por comunidad, selecciona un nodo o busca un símbolo para seguir sus relaciones. GitHub muestra el archivo, pero no ejecuta el explorador.
 
 ## Seguridad
 
