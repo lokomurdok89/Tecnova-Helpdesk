@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "SQL Server · modelo entidad–relación",
+    "locale": "es",
+    "output": "modelo-er-sql.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/lokomurdok89/Tecnova-Helpdesk.git",
+      "provider": "github",
+      "link_mode": "local-only",
+      "revision": "d4e87f3cdd26c5136f174e14c2d200600e4addf4"
+    }
+  },
+  "layout": { "mode": "grid", "gapX": 122, "gapY": 80 },
+  "entities": [
+    {
+      "id": "users",
+      "label": "dbo.Users",
+      "tag": "Autoría",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "Id", "type": "int", "key": "pk" },
+        { "name": "Email", "type": "nvarchar(254)", "key": "uk" },
+        { "name": "DisplayName", "type": "nvarchar(120)" }
+      ],
+      "sources": [{ "path": "db/schema.sql", "line": 9, "end_line": 14, "label": "DDL y correo único" }]
+    },
+    {
+      "id": "tickets",
+      "label": "dbo.Tickets",
+      "tag": "Incidencias",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "Id", "type": "int", "key": "pk" },
+        { "name": "Title", "type": "nvarchar(120)" },
+        { "name": "Description", "type": "nvarchar(2000)" },
+        { "name": "Priority", "type": "nvarchar(8)" },
+        { "name": "Status", "type": "nvarchar(10)" },
+        { "name": "CreatedAt", "type": "datetime2(3)" },
+        { "name": "UpdatedAt", "type": "datetime2(3)" },
+        { "name": "CreatedBy", "type": "int", "key": "fk", "references": "users.Id" }
+      ],
+      "sources": [
+        { "path": "db/schema.sql", "line": 16, "end_line": 26, "label": "DDL y FK de autor" },
+        { "path": "db/schema.sql", "line": 27, "end_line": 31, "label": "Restricciones CHECK" }
+      ]
+    },
+    {
+      "id": "comments",
+      "label": "dbo.Comments",
+      "tag": "Conversación",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "Id", "type": "int", "key": "pk" },
+        { "name": "TicketId", "type": "int", "key": "fk", "references": "tickets.Id" },
+        { "name": "Text", "type": "nvarchar(1000)" },
+        { "name": "CreatedAt", "type": "datetime2(3)" },
+        { "name": "CreatedBy", "type": "int", "key": "fk", "references": "users.Id" }
+      ],
+      "sources": [{ "path": "db/schema.sql", "line": 34, "end_line": 44, "label": "DDL, dos FK y CHECK de texto" }]
+    }
+  ],
+  "relationships": [
+    { "id": "ticket_autor", "from": "tickets", "to": "users", "label": "Creado por", "fromCardinality": "many", "fromOptional": true, "toCardinality": "one", "identifying": false },
+    { "id": "comment_autor", "from": "comments", "to": "users", "label": "Escrito por", "fromCardinality": "many", "fromOptional": true, "toCardinality": "one", "identifying": false },
+    { "id": "comment_ticket", "from": "comments", "to": "tickets", "label": "Pertenece a", "fromCardinality": "many", "fromOptional": true, "toCardinality": "one", "identifying": false }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Identidad y relaciones",
+      "items": ["Cada PK es int IDENTITY(1,1); todas las columnas son NOT NULL y Email es único.", "Un ticket tiene un autor; un comentario tiene un autor y un ticket. Sus autores pueden ser distintos. Las FK no eliminan en cascada."]
+    },
+    {
+      "dot": "emerald",
+      "title": "Restricciones de Tickets",
+      "items": ["Título: mínimo 5; descripción: mínimo 10, sin contar espacios de los extremos.", "Priority: Low, Medium, High, Critical. Status: Open, InProgress, Resolved, Closed. Las dos listas distinguen mayúsculas.", "UpdatedAt no puede ser anterior a CreatedAt. Se usa UTC por convención, no un tipo con zona horaria."]
+    },
+    {
+      "dot": "cyan",
+      "title": "Alcance SQL Server",
+      "items": ["Comments.Text exige al menos 2 caracteres tras recortar espacios. No se modelan credenciales, roles ni la SQLite del Helpdesk."]
+    }
+  ]
+}
