@@ -1,0 +1,122 @@
+<div class="page-width workspace form-page">
+  @let id = ticketId();
+  @let savedId = savedTicketId();
+  @let loadFailure = loadError();
+  @let notFound = loadFailure?.status === 404;
+  <a #backLink class="back-link" [routerLink]="id === null || notFound ? ['/tickets'] : ['/tickets', id]">
+    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5m6-6-6 6 6 6" />
+    </svg>
+    {{ id === null || notFound ? 'Mis tickets' : 'Volver al ticket' }}
+  </a>
+  <header class="page-heading">
+    <div>
+      <h1>{{ editing() ? 'Editar ticket' : 'Nuevo ticket' }}</h1>
+      <p>{{ editing() ? 'Actualiza los datos de la solicitud.' : 'Describe qué sucede para registrar tu solicitud de soporte.' }}</p>
+    </div>
+  </header>
+
+  <p class="sr-only" role="status">{{ loading() ? 'Cargando el ticket.' : '' }}</p>
+  <app-context-toast [message]="notFound ? loadFailure?.message ?? null : null"
+    [description]="notFoundHint" />
+  @if (loading()) {
+    <div class="panel view-state"><p class="loading-feedback"><span aria-hidden="true"></span>Cargando el ticket…</p></div>
+  } @else if (loadFailure && !notFound) {
+    <div class="panel view-state">
+      <div class="notice notice-error" role="alert">
+        <p>{{ loadFailure.message }}</p>
+        @if (loadFailure.traceId) {
+          <p class="trace">ID de diagnóstico: <code>{{ loadFailure.traceId }}</code></p>
+        }
+      </div>
+      <button class="button button-secondary" type="button" (click)="retry()">Volver a intentar</button>
+    </div>
+  } @else if (!notFound) {
+    <div class="panel content-panel">
+      @let failure = error();
+      <app-context-toast class="form-toast" [message]="failure?.status === 404 ? 'No pudimos guardar el ticket' : null"
+        description="Tu borrador sigue aquí. Intenta guardarlo otra vez." />
+      @if (failure && failure.status !== 404) {
+        <div class="notice notice-error" role="alert">
+          <p>{{ failure.message }}</p>
+          @if (failure.traceId) {
+            <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+          }
+        </div>
+      }
+      <div #savedNotice role="status" tabindex="-1">
+        @if (savedId !== null) {
+          <p class="notice notice-success">El ticket se guardó correctamente.</p>
+        }
+      </div>
+      @if (savedId === null) {
+        <p class="form-instructions">Todos los campos son obligatorios.</p>
+      }
+      <form #formElement class="form-stack" [formGroup]="form" (ngSubmit)="submit()">
+        @let titleError = error()?.fields?.['title']?.[0];
+        @let descriptionError = error()?.fields?.['description']?.[0];
+        @let priorityError = error()?.fields?.['priority']?.[0];
+        @let showTitleError = titleError || (form.controls.title.invalid && (submitted() || form.controls.title.touched));
+        @let showDescriptionError = descriptionError || (form.controls.description.invalid && (submitted() || form.controls.description.touched));
+        @let showPriorityError = priorityError || (form.controls.priority.invalid && (submitted() || form.controls.priority.touched));
+
+        <div class="field">
+          <label for="ticket-title">Título</label>
+          <input class="control" id="ticket-title" type="text" formControlName="title" aria-required="true"
+            placeholder="Ej. Fallo de impresión en recepción"
+            [attr.aria-invalid]="showTitleError ? 'true' : null"
+            [attr.aria-describedby]="showTitleError ? 'title-hint title-error' : 'title-hint'" />
+          <p class="field-hint" id="title-hint">Entre 5 y 120 caracteres.</p>
+          @if (showTitleError) {
+            <p class="field-error" id="title-error">{{ titleError || (form.controls.title.hasError('required') ? 'Ingresa un título.' : 'El título no tiene la longitud requerida.') }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="ticket-description">Descripción</label>
+          <textarea class="control" id="ticket-description" formControlName="description" rows="6" aria-required="true"
+            placeholder="Ej. La impresora de recepción se desconecta al enviar un documento."
+            [attr.aria-invalid]="showDescriptionError ? 'true' : null"
+            [attr.aria-describedby]="showDescriptionError ? 'description-hint description-error' : 'description-hint'"></textarea>
+          <p class="field-hint" id="description-hint">Entre 10 y 2000 caracteres. Describe el problema y cuándo ocurre.</p>
+          @if (showDescriptionError) {
+            <p class="field-error" id="description-error">{{ descriptionError || (form.controls.description.hasError('required') ? 'Ingresa una descripción.' : 'La descripción no tiene la longitud requerida.') }}</p>
+          }
+        </div>
+
+        <div class="field priority-field">
+          <label for="ticket-priority">Prioridad</label>
+          <select class="control" id="ticket-priority" formControlName="priority" aria-required="true"
+            [attr.aria-invalid]="showPriorityError ? 'true' : null"
+            [attr.aria-describedby]="showPriorityError ? 'priority-error' : null">
+            <option value="">Selecciona una prioridad</option>
+            @for (priority of priorities; track priority) {
+              <option [value]="priority">{{ priorityLabels[priority] }}</option>
+            }
+          </select>
+          @if (showPriorityError) {
+            <p class="field-error" id="priority-error">{{ priorityError || 'Selecciona una prioridad.' }}</p>
+          }
+        </div>
+
+        <p class="sr-only" role="status">
+          @if (saving() && savedId === null) {
+            Guardando el ticket.
+          } @else if (!error() && submitted() && form.invalid) {
+            Revisa los campos marcados antes de guardar.
+          }
+        </p>
+        <div class="form-actions">
+          @if (savedId !== null) {
+            <a class="button button-primary" [routerLink]="['/tickets', savedId]">Ver ticket</a>
+          } @else {
+            <button class="button button-primary" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Guardando…' : (editing() ? 'Guardar cambios' : 'Crear ticket') }}
+            </button>
+            <a class="button button-quiet" [routerLink]="id === null ? ['/tickets'] : ['/tickets', id]">Cancelar</a>
+          }
+        </div>
+      </form>
+    </div>
+  }
+</div>

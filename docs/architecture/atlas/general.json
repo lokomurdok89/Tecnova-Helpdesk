@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Helpdesk Tecnova · mapa general",
+    "locale": "es",
+    "output": "docs/architecture/atlas/general.html",
+    "quality_profile": "showcase",
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Solicitante o soporte",
+      "sublabel": "Dos perfiles de la mesa"
+    },
+    {
+      "id": "mesa",
+      "type": "frontend",
+      "label": "Mesa de trabajo",
+      "sublabel": "Angular · sesión en memoria",
+      "href": "angular.html"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API HTTP",
+      "sublabel": "ASP.NET Core · 13 operaciones",
+      "drilldowns": [
+        {
+          "href": "capas.html",
+          "label": "Capas del backend",
+          "diagram_type": "architecture"
+        },
+        {
+          "href": "cqrs.html",
+          "label": "Secuencia CQRS",
+          "diagram_type": "sequence"
+        },
+        {
+          "href": "autorizacion.html",
+          "label": "JWT y autorización",
+          "diagram_type": "workflow"
+        },
+        {
+          "href": "colaboracion.html",
+          "label": "Asignación y conversación",
+          "diagram_type": "sequence"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Persistencia en archivo",
+      "href": "modelo-er.html"
+    }
+  ],
+  "connections": [
+    {
+      "id": "persona-mesa",
+      "from": "persona",
+      "to": "mesa",
+      "label": "Usa la mesa",
+      "variant": "default"
+    },
+    {
+      "id": "mesa-api",
+      "from": "mesa",
+      "to": "api",
+      "label": "JSON + JWT",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-sqlite",
+      "from": "api",
+      "to": "sqlite",
+      "label": "EF Core / SQL",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Solicitante",
+      "items": [
+        "Registra, organiza y sigue sus tickets. Decide si comparte cada uno con soporte."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Soporte",
+      "items": [
+        "Consulta y comenta solo los que tiene asignados; no edita ni cambia estado."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Ámbito de la entrega",
+      "items": [
+        "Angular y la API se ejecutan localmente. Esta vista no representa un despliegue de producción ni el caso logístico."
+      ]
+    }
+  ]
+}

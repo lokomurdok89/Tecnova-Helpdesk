@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnova · Atlas técnico</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172725; --secondary: #475f5a; --brand: #0c5c50;
+      --dark: #102e2d; --mint: #baf0dc; --muted-on-dark: #c5e0d9;
+      --canvas: #f1f5f3; --line: #d9e3dd; --paper: #fff; --focus: #086b5a;
+      background: var(--canvas); color: var(--ink); font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, p, h1, h2, h3 { margin: 0; }
+    p { max-inline-size: 69ch; }
+    h1, h2, h3 { line-height: 1.14; text-wrap: balance; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(2.375rem, 5vw, 3.5rem); letter-spacing: -.038em; }
+    h2 { font-size: 1.625rem; letter-spacing: -.025em; }
+    h3 { font-size: 1.1875rem; letter-spacing: -.018em; }
+    a { color: var(--brand); text-underline-offset: .15em; }
+    a:hover { text-decoration-thickness: .125em; }
+    :focus-visible { outline: .1875rem solid var(--focus); outline-offset: .1875rem; }
+    ::selection { background: var(--mint); color: var(--dark); }
+    [id] { scroll-margin-block-start: 1rem; }
+    .wrap { inline-size: min(100% - 2rem, 76rem); margin-inline: auto; }
+    .masthead { --focus: var(--mint); background: var(--dark); color: var(--paper); }
+    .masthead .wrap { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; min-block-size: 4.25rem; padding-block: .625rem; }
+    .brand { display: inline-flex; align-items: center; gap: .625rem; font-weight: 750; line-height: 1.15; }
+    .mark { display: grid; place-items: center; flex: none; inline-size: 2.25rem; block-size: 2.25rem; border-radius: .625rem; background: var(--mint); color: var(--dark); }
+    .mark svg { inline-size: 1.375rem; }
+    .brand small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted-on-dark); }
+    .masthead a { color: var(--paper); min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+    main { padding-block: clamp(1.75rem, 5vw, 4rem) 3rem; }
+    .intro { display: grid; gap: .875rem; margin-block-end: 1.75rem; }
+    .intro > p { color: var(--secondary); }
+    .feature, .proposal { display: grid; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+    .feature .artwork, .proposal .artwork { min-block-size: 9rem; background: #e3eee8; border-radius: 1rem 1rem 0 0; }
+    .feature-copy, .proposal-copy { display: grid; gap: .75rem; align-content: center; justify-items: start; padding: clamp(1rem, 3vw, 1.625rem); }
+    .artwork { display: grid; place-items: center; min-inline-size: 0; overflow: clip; padding: 1rem; }
+    .artwork img { display: block; inline-size: 100%; block-size: auto; max-block-size: 11rem; object-fit: contain; }
+    .feature .artwork img, .proposal img { max-block-size: 17rem; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .75rem; }
+    .links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-size: .875rem; font-weight: 650; }
+    .links .button { background: var(--brand); color: var(--paper); border-radius: .5rem; padding-inline: .75rem; text-decoration: none; }
+    .links .button:hover { background: #084a41; text-decoration: underline; }
+    .section-heading { display: grid; gap: .375rem; margin-block: 2.25rem .875rem; }
+    .section-heading p, .takeaway, .type, .evidence { color: var(--secondary); }
+    .grid { display: grid; gap: 1rem; }
+    .tile { min-inline-size: 0; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); }
+    .tile .artwork { min-block-size: 9rem; background: #eaf1ed; border-radius: .875rem .875rem 0 0; border-block-end: 1px solid var(--line); }
+    .tile .artwork img { block-size: 9rem; }
+    .tile-body { display: flex; flex-direction: column; align-items: start; gap: .55rem; padding: 1rem; }
+    .type, .takeaway, .evidence { font-size: .875rem; }
+    .tile .links { margin-block-start: auto; padding-block-start: .125rem; }
+    .evidence { display: grid; gap: .625rem; margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+    .evidence a { display: inline-block; padding-block: .25rem; }
+    kbd, code { overflow-wrap: anywhere; }
+    @media (width >= 43rem) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature, .proposal { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+      .feature .artwork, .proposal .artwork { border-radius: 1rem 0 0 1rem; }
+    }
+    @media (width >= 64rem) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M8 12h12M12 17h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Tecnova <small>Mesa de ayuda</small></span></div>
+      <a href="../../../README.md">Volver al proyecto</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Atlas técnico del Helpdesk</h1>
+      <p>Empieza por el recorrido completo y abre el detalle de cada decisión. Ocho vistas explican el Helpdesk; la novena es la propuesta independiente de logística.</p>
+    </header>
+    <section class="feature" aria-labelledby="general-title">
+      <div class="artwork"><img src="general.svg" alt="" loading="lazy"></div>
+      <div class="feature-copy">
+        <h2 id="general-title">Mapa general</h2>
+        <p>Desde la mesa de trabajo hasta SQLite: roles, cliente Angular, API HTTP y persistencia local. Los nodos enlazan a diagramas de detalle.</p>
+        <div class="links"><a class="button" href="general.html" aria-label="Explorar diagrama: Mapa general">Explorar diagrama</a><a href="general.svg" aria-label="SVG: Mapa general">SVG</a><a href="general.json" aria-label="Fuente JSON: Mapa general">Fuente JSON</a></div>
+      </div>
+    </section>
+    <section aria-labelledby="product-title">
+      <header class="section-heading">
+        <h2 id="product-title">Cómo funciona el producto</h2>
+        <p>Capas, permisos, interfaz, modelo de datos y reglas de dominio.</p>
+      </header>
+      <div class="grid">
+        <article class="tile" aria-labelledby="capas-title">
+          <div class="artwork"><img src="capas.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="capas-title">Capas y dependencias</h3>
+            <p class="type">Backend</p>
+            <p>Qué proyecto depende de cuál y dónde se implementan los adaptadores.</p>
+            <p class="takeaway">Las flechas representan referencias de código, no tráfico en ejecución.</p>
+            <div class="links"><a class="button" href="capas.html" aria-label="Explorar diagrama: Capas y dependencias">Explorar diagrama</a><a href="capas.svg" aria-label="SVG: Capas y dependencias">SVG</a><a href="capas.json" aria-label="Fuente JSON: Capas y dependencias">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="cqrs-title">
+          <div class="artwork"><img src="cqrs.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="cqrs-title">Secuencia CQRS</h3>
+            <p class="type">Backend</p>
+            <p>Sigue una transición de estado desde la petición hasta la confirmación en SQLite.</p>
+            <p class="takeaway">Permiso, validación y escritura se coordinan antes de devolver éxito.</p>
+            <div class="links"><a class="button" href="cqrs.html" aria-label="Explorar diagrama: Secuencia CQRS">Explorar diagrama</a><a href="cqrs.svg" aria-label="SVG: Secuencia CQRS">SVG</a><a href="cqrs.json" aria-label="Fuente JSON: Secuencia CQRS">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="autorizacion-title">
+          <div class="artwork"><img src="autorizacion.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="autorizacion-title">JWT y autorización</h3>
+            <p class="type">Seguridad</p>
+            <p>Distingue la validez del token, la cuenta vigente, la visibilidad y el permiso por acción.</p>
+            <p class="takeaway">Un JWT válido no concede acceso por sí solo.</p>
+            <div class="links"><a class="button" href="autorizacion.html" aria-label="Explorar diagrama: JWT y autorización">Explorar diagrama</a><a href="autorizacion.svg" aria-label="SVG: JWT y autorización">SVG</a><a href="autorizacion.json" aria-label="Fuente JSON: JWT y autorización">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="colaboracion-title">
+          <div class="artwork"><img src="colaboracion.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="colaboracion-title">Colaboración con soporte</h3>
+            <p class="type">Seguridad</p>
+            <p>Recorre la concesión, el comentario de soporte y la posterior retirada de acceso.</p>
+            <p class="takeaway">Retirar acceso bloquea nuevas operaciones, sin borrar el hilo.</p>
+            <div class="links"><a class="button" href="colaboracion.html" aria-label="Explorar diagrama: Colaboración con soporte">Explorar diagrama</a><a href="colaboracion.svg" aria-label="SVG: Colaboración con soporte">SVG</a><a href="colaboracion.json" aria-label="Fuente JSON: Colaboración con soporte">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="angular-title">
+          <div class="artwork"><img src="angular.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="angular-title">Composición de Angular</h3>
+            <p class="type">Frontend</p>
+            <p>Ve cómo Dashboard, Bandeja y Detalle componen vistas reutilizables.</p>
+            <p class="takeaway">La tabla no pide datos y el paginador no decide qué consultar.</p>
+            <div class="links"><a class="button" href="angular.html" aria-label="Explorar diagrama: Composición de Angular">Explorar diagrama</a><a href="angular.svg" aria-label="SVG: Composición de Angular">SVG</a><a href="angular.json" aria-label="Fuente JSON: Composición de Angular">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="modelo-er-title">
+          <div class="artwork"><img src="modelo-er.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="modelo-er-title">Modelo entidad–relación</h3>
+            <p class="type">Datos</p>
+            <p>Consulta las cuatro tablas SQLite, sus columnas y sus relaciones.</p>
+            <p class="takeaway">El propietario es obligatorio; la asignación de soporte es opcional.</p>
+            <div class="links"><a class="button" href="modelo-er.html" aria-label="Explorar diagrama: Modelo entidad–relación">Explorar diagrama</a><a href="modelo-er.svg" aria-label="SVG: Modelo entidad–relación">SVG</a><a href="modelo-er.json" aria-label="Fuente JSON: Modelo entidad–relación">Fuente JSON</a></div>
+          </div>
+        </article>
+        <article class="tile" aria-labelledby="ciclo-title">
+          <div class="artwork"><img src="ciclo.svg" alt="" loading="lazy"></div>
+          <div class="tile-body">
+            <h3 id="ciclo-title">Ciclo de estado del ticket</h3>
+            <p class="type">Dominio</p>
+            <p>Lee los pasos del agregado y la salida desde Resolved hacia InProgress.</p>
+            <p class="takeaway">Los avances compuestos guardan los pasos intermedios; Closed no se reabre.</p>
+            <div class="links"><a class="button" href="ciclo.html" aria-label="Explorar diagrama: Ciclo de estado del ticket">Explorar diagrama</a><a href="ciclo.svg" aria-label="SVG: Ciclo de estado del ticket">SVG</a><a href="ciclo.json" aria-label="Fuente JSON: Ciclo de estado del ticket">Fuente JSON</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="logistica-title">
+      <header class="section-heading">
+        <h2 id="logistica-title">Caso logístico: propuesta, no implementación</h2>
+        <p>Problema de diseño del examen. No amplía el Helpdesk ni describe un portal Java inspeccionado.</p>
+      </header>
+      <article class="proposal">
+        <div class="artwork"><img src="logistica.svg" alt="" loading="lazy"></div>
+        <div class="proposal-copy">
+          <h3>Incidencias por entregas fallidas</h3>
+          <p>Consulta de solo lectura al legado mediante un contrato pendiente. La propuesta mantiene juntas la incidencia y su auditoría en una transacción.</p>
+          <div class="links"><a class="button" href="logistica.html" aria-label="Explorar diagrama: Propuesta logística">Explorar diagrama</a><a href="logistica.svg" aria-label="SVG: Propuesta logística">SVG</a><a href="logistica.json" aria-label="Fuente JSON: Propuesta logística">Fuente JSON</a></div>
+          <p><a href="../../logistics/README.md">Leer el caso documental</a></p>
+        </div>
+      </article>
+    </section>
+    <footer class="evidence">
+      <h2>Cómo leer el atlas</h2><p>Abre cada visor HTML de forma local. Cada tarjeta enlaza su fuente JSON editable y una imagen estática. Consulta las <a href="../README.md">decisiones y referencias al código</a>.</p></footer>
+  </main>
+</body>
+</html>

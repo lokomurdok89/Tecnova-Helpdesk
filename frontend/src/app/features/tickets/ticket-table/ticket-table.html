@@ -1,0 +1,32 @@
+<table class="tickets-table" role="table" [attr.aria-label]="caption()">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Ticket</th>
+      <th scope="col" role="columnheader">Estado</th>
+      <th scope="col" role="columnheader">Prioridad</th>
+      <th scope="col" role="columnheader">Creado</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    @for (ticket of tickets(); track ticket.id) {
+      <tr role="row">
+        <th scope="row" role="rowheader">
+          <a class="ticket-link" [routerLink]="['/tickets', ticket.id]">{{ ticket.title }}</a>
+          <span class="ticket-number">#{{ ticket.id }}</span>
+        </th>
+        <td role="cell">
+          <span class="cell-label" aria-hidden="true">Estado</span>
+          <span class="badge" [attr.data-status]="ticket.status">{{ statusLabels[ticket.status] }}</span>
+        </td>
+        <td role="cell">
+          <span class="cell-label" aria-hidden="true">Prioridad</span>
+          <span class="badge" [attr.data-priority]="ticket.priority">{{ priorityLabels[ticket.priority] }}</span>
+        </td>
+        <td role="cell">
+          <span class="cell-label" aria-hidden="true">Creado</span>
+          <time class="date-value" [attr.datetime]="ticket.createdAt">{{ ticket.createdAt | date:'dd/MM/yyyy' }}</time>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

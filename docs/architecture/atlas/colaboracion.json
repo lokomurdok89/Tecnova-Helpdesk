@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Colaboración · conceder, comentar y revocar",
+    "locale": "es",
+    "output": "docs/architecture/atlas/colaboracion.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html",
+    "column_fit": "spread",
+    "viewBox": [
+      1040,
+      596
+    ]
+  },
+  "participants": [
+    {
+      "id": "solicitante",
+      "type": "external",
+      "label": "Solicitante",
+      "sublabel": "Propietario del ticket"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API / Application",
+      "sublabel": "Autorización y casos de uso"
+    },
+    {
+      "id": "soporte",
+      "type": "external",
+      "label": "Soporte",
+      "sublabel": "Cuenta asignable"
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Asignación y comentarios"
+    }
+  ],
+  "messages": [
+    {
+      "id": "paso-1",
+      "from": "solicitante",
+      "to": "api",
+      "y": 160,
+      "label": "PUT /tickets/{id}/support",
+      "variant": "default"
+    },
+    {
+      "id": "paso-2",
+      "from": "api",
+      "to": "sqlite",
+      "y": 190,
+      "label": "Busca un único Support habilitado",
+      "variant": "security"
+    },
+    {
+      "id": "paso-3",
+      "from": "api",
+      "to": "solicitante",
+      "y": 220,
+      "label": "200 · assigned = true",
+      "variant": "return"
+    },
+    {
+      "id": "paso-4",
+      "from": "soporte",
+      "to": "api",
+      "y": 250,
+      "label": "POST …/comments · con rol",
+      "variant": "default"
+    },
+    {
+      "id": "paso-5",
+      "from": "api",
+      "to": "sqlite",
+      "y": 280,
+      "label": "Verifica asignación vigente y persiste comentario",
+      "variant": "security"
+    },
+    {
+      "id": "paso-6",
+      "from": "api",
+      "to": "soporte",
+      "y": 310,
+      "label": "201 · authorKind = Support",
+      "variant": "return"
+    },
+    {
+      "id": "paso-7",
+      "from": "solicitante",
+      "to": "api",
+      "y": 340,
+      "label": "DELETE /tickets/{id}/support",
+      "variant": "default"
+    },
+    {
+      "id": "paso-8",
+      "from": "api",
+      "to": "sqlite",
+      "y": 370,
+      "label": "Propietario validado: limpia asignación",
+      "variant": "security"
+    },
+    {
+      "id": "paso-9",
+      "from": "api",
+      "to": "solicitante",
+      "y": 400,
+      "label": "200 · assigned = false",
+      "variant": "return"
+    },
+    {
+      "id": "paso-10",
+      "from": "soporte",
+      "to": "api",
+      "y": 430,
+      "label": "Nueva lectura con su JWT aún válido",
+      "variant": "default"
+    },
+    {
+      "id": "paso-11",
+      "from": "api",
+      "to": "soporte",
+      "y": 460,
+      "label": "404 · Ticket no encontrado",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Mismo recurso",
+      "items": [
+        "Solo el propietario concede o retira. El servidor selecciona por rol y habilitación, no por alias; las rutas omiten /api."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "El hilo no se borra",
+      "items": [
+        "La consulta o alta en /api/tickets/{id}/comments con ?includeAuthorKind=true incluye el rol histórico. Revocar no cambia el estado ni borra comentarios."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sin destinatario único",
+      "items": [
+        "Cero habilitados: 409, soporte no disponible. Dos o más: 409, destinatario ambiguo. Ningún conflicto modifica el ticket."
+      ]
+    }
+  ]
+}

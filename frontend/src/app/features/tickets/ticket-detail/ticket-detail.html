@@ -1,0 +1,191 @@
+<div #detailWorkspace class="page-width workspace">
+  @let item = ticket();
+  @let failure = error();
+  @let access = capabilities();
+  @let viewer = user();
+  @let writeConfirmation = writeMessage();
+
+  <a #detailBackLink class="back-link" routerLink="/tickets">
+    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5m6-6-6 6 6 6" />
+    </svg>
+    {{ viewer?.role === 'Support' ? 'Tickets asignados' : 'Mis tickets' }}
+  </a>
+
+  @if (!loading() && !failure && item) {
+    <header class="page-heading ticket-heading">
+      <div>
+        <h1>{{ item.title }}</h1>
+        <div class="ticket-summary-line">
+          <p class="ticket-number">Ticket #{{ item.id }}</p>
+          <span class="badge" [attr.data-status]="item.status">{{ statusLabels[item.status] }}</span>
+          <span class="badge" [attr.data-priority]="item.priority">Prioridad: {{ priorityLabels[item.priority] }}</span>
+        </div>
+      </div>
+      @if (access?.canEdit) {
+        <a class="button button-secondary" [routerLink]="['/tickets', item.id, 'edit']">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20H4v-4l11-11a2.8 2.8 0 0 1 4 4L8 20m5-13 4 4" />
+          </svg>
+          Editar ticket
+        </a>
+      }
+    </header>
+  } @else {
+    <header class="page-heading"><h1>Detalle del ticket</h1></header>
+  }
+
+  <div role="status">
+    @if (loading()) {
+      <p class="sr-only">Cargando el ticket.</p>
+    } @else if (writeConfirmation) {
+      <p class="notice notice-success mb-5">{{ writeConfirmation }}</p>
+    }
+  </div>
+
+  <app-context-toast [message]="failure?.status === 404 ? failure?.message ?? null : null"
+    [description]="notFoundHint" />
+
+  @if (loading()) {
+    <div class="panel view-state"><p class="loading-feedback"><span aria-hidden="true"></span>Cargando el ticket…</p></div>
+  } @else if (failure && failure.status !== 404) {
+    <div class="panel view-state">
+      <div class="notice notice-error" role="alert">
+        <p>{{ failure.message }}</p>
+        @if (failure.traceId) {
+          <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+        }
+      </div>
+      <button class="button button-secondary" type="button" (click)="retry()">Volver a intentar</button>
+    </div>
+  } @else if (item && access) {
+    <div class="detail-grid">
+      <div class="detail-primary">
+        <section class="panel content-panel" aria-labelledby="description-heading">
+          <h2 id="description-heading">Descripción</h2>
+          <p class="ticket-description">{{ item.description }}</p>
+        </section>
+
+        <section class="panel content-panel comments-panel" aria-labelledby="comments-heading">
+          <app-comment-thread [comments]="comments()" [loading]="commentsLoading()" [error]="commentsError()"
+            [viewerId]="viewer?.id ?? null" (retry)="retryComments()" />
+          @if (access.canComment) {
+            <app-comment-form [form]="commentForm" [saving]="savingComment()" [disabled]="commentsLoading() || !!commentsError()"
+              [error]="commentError()" [message]="commentMessage()" (publish)="submitComment()" />
+          }
+        </section>
+      </div>
+
+      <aside class="panel content-panel ticket-overview" aria-label="Información y gestión del ticket">
+        <section aria-labelledby="metadata-heading">
+          <h2 id="metadata-heading">Datos del ticket</h2>
+          <dl class="ticket-metadata">
+            <div>
+              <dt>Autoría</dt>
+              <dd>{{ item.createdBy === viewer?.id ? 'Creado por ti' : 'Creado por el solicitante' }}</dd>
+            </div>
+            <div>
+              <dt>Creado</dt>
+              <dd><time [attr.datetime]="item.createdAt">{{ item.createdAt | date:'dd/MM/yyyy, HH:mm' }}</time></dd>
+            </div>
+            <div>
+              <dt>Última actualización</dt>
+              <dd><time [attr.datetime]="item.updatedAt">{{ item.updatedAt | date:'dd/MM/yyyy, HH:mm' }}</time></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="support-panel" aria-labelledby="support-heading">
+          <h2 id="support-heading">Acceso de soporte</h2>
+          <p class="support-assignment">
+            <span class="badge" [attr.data-assigned]="access.assigned">{{ access.assigned ? 'Asignado a soporte' : 'Sin asignar' }}</span>
+          </p>
+          @if (access.canManageSupport) {
+            <p class="secondary-text text-sm" id="support-hint">
+              {{ access.assigned ? 'Soporte puede consultar y comentar. Retirar el acceso no borra sus comentarios.' : 'Comparte el ticket con soporte para que pueda consultarlo y comentar.' }}
+            </p>
+            @if (supportError(); as supportFailure) {
+              <div class="notice notice-error" role="alert">
+                <p>{{ supportFailure.message }}</p>
+                @if (supportFailure.traceId) {
+                  <p class="trace">ID de diagnóstico: <code>{{ supportFailure.traceId }}</code></p>
+                }
+              </div>
+            }
+            <div>
+              <div role="status">
+                @if (supportMessage(); as confirmation) {
+                  <p class="notice notice-success">{{ confirmation }}</p>
+                } @else if (savingSupport()) {
+                  <p class="sr-only">Actualizando el acceso de soporte.</p>
+                }
+              </div>
+              <button #supportAction class="button" [class.button-primary]="!access.assigned" [class.button-secondary]="access.assigned"
+                type="button" aria-describedby="support-hint" [attr.aria-disabled]="savingSupport() ? 'true' : null"
+                (click)="setSupport(!access.assigned)">
+                {{ access.assigned ? 'Retirar acceso' : 'Solicitar soporte' }}
+              </button>
+            </div>
+          } @else {
+            <p class="secondary-text text-sm">Puedes consultar y comentar este ticket mientras tengas acceso.</p>
+          }
+        </section>
+
+        @if (access.canChangeStatus) {
+          <section class="status-panel" aria-labelledby="status-heading">
+            <h2 #statusHeading id="status-heading" tabindex="-1">Estado del ticket</h2>
+
+            @if (statusError(); as statusFailure) {
+              <div class="notice notice-error">
+                <div role="alert">
+                  <p>{{ statusFailure.message }}</p>
+                  @if (statusFailure.traceId) {
+                    <p class="trace mt-1.5">ID de diagnóstico: <code>{{ statusFailure.traceId }}</code></p>
+                  }
+                </div>
+                @if (statusFailure.status === 409) {
+                  <button class="button button-secondary mt-3" type="button"
+                    [attr.aria-disabled]="refreshBlocked() ? 'true' : null" (click)="retry()">
+                    Actualizar datos del ticket
+                  </button>
+                }
+              </div>
+            }
+            <div role="status">
+              @if (statusMessage(); as message) {
+                <p class="notice notice-success">{{ message }}</p>
+              } @else if (changingStatus()) {
+                <span class="sr-only">Guardando el estado.</span>
+              }
+            </div>
+
+            @if (statusOptions().length > 0) {
+              <form #statusFormElement class="form-stack" [formGroup]="statusForm" (ngSubmit)="submitStatus()">
+                @let statusFieldError = statusError()?.fields?.['status']?.[0];
+                <div class="field">
+                  <label for="new-status">Nuevo estado</label>
+                  <select class="control" id="new-status" formControlName="status" aria-required="true"
+                    [attr.aria-invalid]="statusFieldError ? 'true' : null"
+                    [attr.aria-describedby]="statusFieldError ? 'status-error' : null">
+                    <option value="">Selecciona un estado</option>
+                    @for (status of statusOptions(); track status) {
+                      <option [value]="status">{{ statusLabels[status] }}</option>
+                    }
+                  </select>
+                  @if (statusFieldError) {
+                    <p class="field-error" id="status-error">{{ statusFieldError }}</p>
+                  }
+                </div>
+                <button class="button button-primary" type="submit" [disabled]="changingStatus() || statusForm.invalid">
+                  {{ changingStatus() ? 'Guardando…' : 'Actualizar estado' }}
+                </button>
+              </form>
+            } @else {
+              <p class="secondary-text status-final">No hay otros estados disponibles para este ticket.</p>
+            }
+          </section>
+        }
+      </aside>
+    </div>
+  }
+</div>

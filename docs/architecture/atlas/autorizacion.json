@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "JWT y autorización · ruta protegida por ticket",
+    "locale": "es",
+    "output": "docs/architecture/atlas/autorizacion.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "control",
+      "label": "Solicitud por ID"
+    },
+    {
+      "id": "salida",
+      "label": "Rechazo sin ejecutar",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "jwt",
+    "cuenta",
+    "ticket",
+    "accion"
+  ],
+  "nodes": [
+    {
+      "id": "jwt",
+      "lane": "control",
+      "col": 0,
+      "type": "security",
+      "label": "Valida el JWT",
+      "sublabel": "Firma, emisor, audiencia, vigencia y sub"
+    },
+    {
+      "id": "cuenta",
+      "lane": "control",
+      "col": 1,
+      "type": "security",
+      "label": "Carga la cuenta habilitada",
+      "sublabel": "Rol desde persistencia"
+    },
+    {
+      "id": "ticket",
+      "lane": "control",
+      "col": 2,
+      "type": "security",
+      "label": "Busca un ticket visible",
+      "sublabel": "Propio o asignado"
+    },
+    {
+      "id": "accion",
+      "lane": "control",
+      "col": 3,
+      "type": "backend",
+      "label": "Aplica permiso de acción",
+      "sublabel": "Ejecuta solo si corresponde"
+    },
+    {
+      "id": "jwt_fail",
+      "lane": "salida",
+      "col": 0,
+      "type": "security",
+      "label": "401 · Autenticación requerida"
+    },
+    {
+      "id": "cuenta_fail",
+      "lane": "salida",
+      "col": 1,
+      "type": "security",
+      "label": "401 · Autenticación requerida"
+    },
+    {
+      "id": "ticket_fail",
+      "lane": "salida",
+      "col": 2,
+      "type": "security",
+      "label": "404 · Ticket no encontrado"
+    },
+    {
+      "id": "accion_fail",
+      "lane": "salida",
+      "col": 3,
+      "type": "security",
+      "label": "403 · Acción no permitida"
+    }
+  ],
+  "edges": [
+    {
+      "id": "jwt-cuenta",
+      "from": "jwt",
+      "to": "cuenta",
+      "label": "JWT válido",
+      "variant": "default"
+    },
+    {
+      "id": "cuenta-ticket",
+      "from": "cuenta",
+      "to": "ticket",
+      "label": "Cuenta habilitada",
+      "variant": "default"
+    },
+    {
+      "id": "ticket-accion",
+      "from": "ticket",
+      "to": "accion",
+      "label": "Ticket visible",
+      "variant": "default"
+    },
+    {
+      "id": "jwt-jwt_fail",
+      "from": "jwt",
+      "to": "jwt_fail",
+      "label": "No válido",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "cuenta-cuenta_fail",
+      "from": "cuenta",
+      "to": "cuenta_fail",
+      "label": "Ausente o inactiva",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "ticket-ticket_fail",
+      "from": "ticket",
+      "to": "ticket_fail",
+      "label": "Ajeno o inexistente",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "accion-accion_fail",
+      "from": "accion",
+      "to": "accion_fail",
+      "label": "Rol no autorizado",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Autenticación y ámbito",
+      "items": [
+        "sub identifica la cuenta; el servidor obtiene su rol vigente de los datos. El navegador no define permisos."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Permiso por acción",
+      "items": [
+        "Un solicitante opera sus propios tickets. Soporte asignado puede leer y comentar, pero no editar, cambiar estado ni gestionar acceso."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Listas y Dashboard",
+      "items": [
+        "Sin ID de ticket, se filtra el conjunto visible antes de búsqueda, paginación, métricas y recientes."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+flowchart LR
+    Api["Helpdesk.Api"]
+    Application["Helpdesk.Application"]
+    Domain["Helpdesk.Domain"]
+    Infrastructure["Helpdesk.Infrastructure"]
+
+    Api --> Application
+    Api --> Infrastructure
+    Infrastructure --> Application
+    Infrastructure --> Domain
+    Application --> Domain

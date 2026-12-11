@@ -1,0 +1,43 @@
+<form class="form-stack comment-form" aria-label="Agregar comentario" [formGroup]="form()" (ngSubmit)="publish.emit()">
+  @let field = form().controls.comment;
+  @let fieldError = error()?.fields?.['comment']?.[0];
+  @let showFieldError = fieldError || (field.invalid && field.touched);
+
+  @if (error(); as failure) {
+    <div class="notice notice-error" role="alert">
+      <p>{{ failure.message }}</p>
+      @if (failure.traceId) {
+        <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+      }
+    </div>
+  }
+  <div class="field">
+    <label for="ticket-comment">Nuevo comentario</label>
+    <textarea class="control" id="ticket-comment" formControlName="comment" rows="4" aria-required="true"
+      placeholder="Añade información o responde a la conversación"
+      [readOnly]="saving()"
+      [attr.aria-invalid]="showFieldError ? 'true' : null"
+      [attr.aria-describedby]="showFieldError ? 'ticket-comment-hint ticket-comment-error' : 'ticket-comment-hint'"></textarea>
+    <p class="field-hint" id="ticket-comment-hint">Entre 2 y 1000 caracteres.</p>
+    @if (showFieldError) {
+      <p class="field-error" id="ticket-comment-error">
+        {{ fieldError || (field.hasError('required') ? 'Escribe un comentario.' : 'El comentario no tiene la longitud requerida.') }}
+      </p>
+    }
+  </div>
+  <div>
+    <div role="status">
+      @if (message(); as confirmation) {
+        <p class="notice notice-success mb-3">{{ confirmation }}</p>
+      } @else if (saving()) {
+        <p class="sr-only">Publicando el comentario.</p>
+      } @else if (!error() && showFieldError) {
+        <p class="sr-only">Revisa el comentario antes de publicarlo.</p>
+      }
+    </div>
+    <button class="button button-primary" type="submit" [disabled]="disabled()"
+      [attr.aria-disabled]="saving() ? 'true' : null">
+      {{ saving() ? 'Publicando…' : 'Publicar comentario' }}
+    </button>
+  </div>
+</form>

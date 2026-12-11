@@ -1,0 +1,29 @@
+flowchart TD
+    Request["Petición HTTP"]
+    Host["Middleware de excepciones y páginas de estado"]
+    JWT["Autenticación JWT y autorización de endpoint"]
+    Binder["Model binding MVC y DTO"]
+    Ctrl["Controlador · ISender.Send"]
+    Write{"¿ITicketWriteRequest?"}
+    Begin["TicketWriteBehavior · transacción inmediata"]
+    Gate["TicketAccess · cuenta habilitada<br/>visibilidad si hay Id y acción"]
+    Validate["ValidationBehavior · FluentValidation"]
+    Snapshot{"¿ISnapshotRequest y no escritura de ticket?"}
+    Consistency["RequestTransactionBehavior<br/>abre transacción según IWriteRequest"]
+    Handle["Handler y puertos de Application"]
+    Commit["Confirma transacción activa, si existe"]
+    Response["Estado HTTP y DTO"]
+    Failure["ProblemDetails; transacción sin confirmar se revierte"]
+
+    Request --> Host --> JWT --> Binder --> Ctrl --> Write
+    Write -->|sí| Begin --> Gate --> Validate
+    Write -->|no| Validate
+    Validate --> Snapshot
+    Snapshot -->|sí| Consistency --> Handle
+    Snapshot -->|no| Handle
+    Handle --> Commit --> Response
+    JWT -.-> Failure
+    Binder -.-> Failure
+    Gate -.-> Failure
+    Validate -.-> Failure
+    Handle -.-> Failure

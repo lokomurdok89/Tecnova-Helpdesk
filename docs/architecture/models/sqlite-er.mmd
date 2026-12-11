@@ -1,0 +1,44 @@
+erDiagram
+    USERS {
+        TEXT Id PK
+        TEXT Email UK
+        TEXT DisplayName
+        TEXT PasswordHash
+        TEXT Role "Default Requester"
+        INTEGER IsEnabled "Booleano; default true"
+    }
+    TICKETS {
+        INTEGER Id PK "Generado en alta"
+        TEXT Title "Máximo 120 en el mapeo"
+        TEXT Description "Máximo 2000 en el mapeo"
+        TEXT Priority
+        TEXT Status
+        INTEGER CreatedAt
+        INTEGER UpdatedAt
+        TEXT CreatedBy FK
+        INTEGER LastStatusSequence
+        TEXT SupportUserId FK "Nullable"
+    }
+    COMMENTS {
+        INTEGER Id PK "Generado en alta"
+        INTEGER TicketId FK
+        TEXT Text "Máximo 1000 en el mapeo"
+        INTEGER CreatedAt
+        TEXT CreatedBy FK
+        TEXT AuthorKind "Rol histórico; default Requester"
+    }
+    TICKET_STATUS_TRANSITIONS {
+        INTEGER TicketId PK, FK
+        INTEGER Sequence PK "Mayor que cero"
+        TEXT FromStatus
+        TEXT ToStatus
+        INTEGER ChangedAt
+        TEXT ChangedBy FK
+    }
+
+    USERS ||..o{ TICKETS : crea
+    USERS |o..o{ TICKETS : atiende
+    USERS ||..o{ COMMENTS : publica
+    USERS ||..o{ TICKET_STATUS_TRANSITIONS : realiza
+    TICKETS ||..o{ COMMENTS : recibe
+    TICKETS ||--o{ TICKET_STATUS_TRANSITIONS : registra

@@ -1,0 +1,76 @@
+<div class="page-width login-layout">
+  <div class="login-context">
+    <svg aria-hidden="true" class="login-graphic" viewBox="0 0 280 200" fill="none">
+      <path d="M16 100h248M140 18v164" stroke="currentColor" stroke-opacity=".26" stroke-dasharray="3 7" />
+      <path d="M42 55h172a12 12 0 0 1 12 12v19a14 14 0 0 0 0 28v19a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12v-19a14 14 0 0 0 0-28V67a12 12 0 0 1 12-12Z"
+        fill="#123c3b" stroke="currentColor" stroke-width="1.5" />
+      <path d="M184 55v90" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 5" />
+      <path d="M59 82h66M59 100h98m-98 18h41" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M201 99l6 6 12-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="30" cy="55" r="4" fill="currentColor" />
+      <circle cx="226" cy="145" r="4" fill="currentColor" />
+    </svg>
+    <p class="login-context-title">Tus solicitudes<br />de soporte</p>
+    <p>Registra un ticket, consulta su avance y actualízalo desde la mesa de ayuda.</p>
+  </div>
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-heading">
+      <h1 id="login-title">Iniciar sesión</h1>
+      <p>Ingresa con tu cuenta para acceder a tus tickets.</p>
+    </div>
+
+    @let failure = error();
+    <app-context-toast class="login-toast"
+      [message]="failure?.status === 401 ? failure?.message ?? null : failure?.status === 404 ? 'No pudimos abrir el acceso' : null"
+      [description]="failure?.status === 404 ? 'Intenta iniciar sesión otra vez en unos minutos.' : null" />
+    @if (failure && failure.status !== 401 && failure.status !== 404) {
+      <div class="notice notice-error" role="alert">
+        <p>{{ failure.message }}</p>
+      </div>
+    }
+
+    <form class="form-stack" [formGroup]="form" (ngSubmit)="submit()">
+      @let emailError = error()?.fields?.['email']?.[0];
+      @let passwordError = error()?.fields?.['password']?.[0];
+      @let showEmailError = emailError || (form.controls.email.invalid && (submitted() || form.controls.email.touched));
+      @let showPasswordError = passwordError || (form.controls.password.invalid && (submitted() || form.controls.password.touched));
+
+      <div class="field">
+        <label for="login-email">Correo o usuario de soporte</label>
+        <input class="control" id="login-email" type="text" formControlName="email" autocomplete="username"
+          autocapitalize="none" spellcheck="false" aria-required="true"
+          [attr.aria-invalid]="showEmailError ? 'true' : null"
+          [attr.aria-describedby]="showEmailError ? 'login-email-error' : null" />
+        @if (showEmailError) {
+          <p id="login-email-error" class="field-error">{{ emailError || 'Ingresa tu correo o usuario de soporte.' }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="login-password">Contraseña</label>
+        <div class="password-control">
+          <input class="control" id="login-password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+            autocomplete="current-password" aria-required="true" autocapitalize="none" spellcheck="false"
+            [attr.aria-invalid]="showPasswordError ? 'true' : null"
+            [attr.aria-describedby]="showPasswordError ? 'login-password-error' : null" />
+          <button class="button button-secondary" id="login-password-toggle" type="button" aria-controls="login-password"
+            [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'" (click)="togglePassword()">
+            {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        @if (showPasswordError) {
+          <p id="login-password-error" class="field-error">{{ passwordError || 'Ingresa tu contraseña.' }}</p>
+        }
+      </div>
+      <p class="sr-only" role="status">
+        @if (saving()) {
+          Iniciando sesión.
+        } @else if (!error() && submitted() && form.invalid) {
+          Revisa los campos marcados antes de ingresar.
+        }
+      </p>
+      <button class="button button-primary" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Ingresando…' : 'Ingresar' }}
+      </button>
+    </form>
+  </section>
+</div>

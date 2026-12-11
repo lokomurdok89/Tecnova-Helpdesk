@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Ticket · ciclo de estado",
+    "locale": "es",
+    "output": "docs/architecture/atlas/ciclo.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html"
+  },
+  "mainPath": [
+    "open",
+    "progress",
+    "resolved",
+    "closed"
+  ],
+  "states": [
+    {
+      "id": "open",
+      "type": "start",
+      "label": "Open",
+      "sublabel": "Estado inicial"
+    },
+    {
+      "id": "progress",
+      "type": "active",
+      "label": "InProgress",
+      "sublabel": "En curso"
+    },
+    {
+      "id": "resolved",
+      "type": "decision",
+      "label": "Resolved",
+      "sublabel": "Puede volver a atención"
+    },
+    {
+      "id": "closed",
+      "type": "success",
+      "label": "Closed",
+      "sublabel": "Estado terminal"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "start-work",
+      "from": "open",
+      "to": "progress",
+      "label": "Iniciar"
+    },
+    {
+      "id": "resolve-work",
+      "from": "progress",
+      "to": "resolved",
+      "label": "Resolver"
+    },
+    {
+      "id": "close-work",
+      "from": "resolved",
+      "to": "closed",
+      "label": "Cerrar"
+    },
+    {
+      "id": "resume-work",
+      "from": "resolved",
+      "to": "progress",
+      "label": "Retomar",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Avance compuesto",
+      "items": [
+        "El propietario puede solicitar un destino posterior, p. ej. Open → Closed. El dominio registra cada paso intermedio en orden."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Límites",
+      "items": [
+        "Pedir el estado actual no modifica el ticket. No se vuelve a Open y no se cambia desde Closed; un destino prohibido devuelve 409."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Independencia",
+      "items": [
+        "Asignar soporte y comentar, incluso con el ticket cerrado, no cambian el estado."
+      ]
+    }
+  ]
+}

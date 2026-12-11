@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Backend · capas y dependencias",
+    "locale": "es",
+    "output": "docs/architecture/atlas/capas.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Helpdesk.Api",
+      "sublabel": "HTTP y composición"
+    },
+    {
+      "id": "aplicacion",
+      "type": "backend",
+      "label": "Helpdesk.Application",
+      "sublabel": "Casos de uso y puertos"
+    },
+    {
+      "id": "infra",
+      "type": "backend",
+      "label": "Helpdesk.Infrastructure",
+      "sublabel": "EF Core · identidad técnica"
+    },
+    {
+      "id": "dominio",
+      "type": "backend",
+      "label": "Helpdesk.Domain",
+      "sublabel": "Entidades y reglas",
+      "href": "ciclo.html"
+    }
+  ],
+  "connections": [
+    {
+      "id": "api-aplicacion",
+      "from": "api",
+      "to": "aplicacion",
+      "label": "Usa casos de uso",
+      "variant": "default"
+    },
+    {
+      "id": "api-infra",
+      "from": "api",
+      "to": "infra",
+      "label": "Compone adaptadores",
+      "variant": "default"
+    },
+    {
+      "id": "aplicacion-dominio",
+      "from": "aplicacion",
+      "to": "dominio",
+      "label": "Aplica reglas",
+      "variant": "emphasis"
+    },
+    {
+      "id": "infra-aplicacion",
+      "from": "infra",
+      "to": "aplicacion",
+      "label": "Implementa puertos",
+      "variant": "default"
+    },
+    {
+      "id": "infra-dominio",
+      "from": "infra",
+      "to": "dominio",
+      "label": "Mapea entidades",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cómo leer las flechas",
+      "items": [
+        "Representan referencias entre proyectos .csproj: origen depende de destino; no son llamadas HTTP."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Roles distintos",
+      "items": [
+        "Api mapea contratos HTTP. Application coordina CQRS y define los puertos. Infrastructure registra e implementa adaptadores. Domain no referencia las otras capas."
+      ]
+    }
+  ]
+}

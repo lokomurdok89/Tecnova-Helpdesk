@@ -1,0 +1,36 @@
+sequenceDiagram
+    actor Owner as Solicitante
+    participant Angular as Angular
+    participant Api as TicketsController
+    participant Pipe as MediatR y TicketWriteBehavior
+    participant Access as TicketAccess
+    participant Handler as CreateTicketHandler
+    participant Domain as Ticket
+    participant Repo as SqliteTicketRepository
+    participant Db as SQLite
+
+    Owner->>Angular: Completa y envía el formulario
+    Angular->>Api: POST /api/tickets con JWT y title, description, priority
+    Note over Api: ASP.NET valida JWT y enlaza el DTO
+    Api->>Pipe: Send(CreateTicketCommand)
+    Pipe->>Db: Abre transacción inmediata de escritura
+    Pipe->>Access: Valida actor habilitado y rol Requester
+    alt Actor y campos válidos
+        Note over Pipe: FluentValidation comprueba el comando
+        Pipe->>Handler: Ejecuta el caso de uso autorizado
+        Handler->>Domain: Create con actor validado y reloj UTC
+        Domain-->>Handler: Ticket Open sin historial
+        Handler->>Repo: AddAsync(ticket)
+        Repo->>Db: INSERT y SaveChangesAsync
+        Db-->>Repo: Id generado
+        Repo-->>Handler: Ticket persistido
+        Handler-->>Pipe: Ticket
+        Pipe->>Db: Confirma transacción
+        Pipe-->>Api: Ticket confirmado
+        Api-->>Angular: 201 con Location y TicketResponse
+        Angular-->>Owner: Abre el detalle
+    else Falla la autorización, validación o escritura
+        Note over Pipe,Db: La transacción no confirma cambios
+        Pipe-->>Api: Excepción controlada por middleware
+        Api-->>Angular: ProblemDetails
+    end

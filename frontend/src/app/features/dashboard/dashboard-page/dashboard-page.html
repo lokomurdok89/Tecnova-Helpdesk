@@ -1,0 +1,93 @@
+<div class="page-width workspace dashboard-page">
+  <header class="page-heading">
+    <div>
+      <h1 #dashboardHeading id="dashboard-title" tabindex="-1">Dashboard</h1>
+      <p>{{ isSupport() ? 'Resumen de tus tickets asignados y su actividad reciente.' : 'Consulta el estado y la actividad reciente de tus solicitudes de soporte.' }}</p>
+    </div>
+    @if (isSupport()) {
+      <a class="button button-secondary" routerLink="/tickets">Ver tickets asignados</a>
+    } @else {
+      <a class="button button-primary" routerLink="/tickets/new">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Nuevo ticket
+      </a>
+    }
+  </header>
+
+  <app-context-toast [message]="error()?.status === 404 ? 'No pudimos abrir el resumen' : null"
+    description="Vuelve a intentar cargar los indicadores." />
+
+  @if (loading()) {
+    <div class="panel view-state" role="status">
+      <p class="loading-feedback"><span aria-hidden="true"></span>Cargando el resumen…</p>
+    </div>
+  } @else if (error(); as failure) {
+    <div class="panel view-state">
+      @if (failure.status !== 404) {
+        <div class="notice notice-error" role="alert">
+          <h2>No se pudo cargar el resumen</h2>
+          <p>{{ failure.message }}</p>
+          @if (failure.traceId) {
+            <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+          }
+        </div>
+      }
+      <button #dashboardRetry class="button button-secondary" type="button" (click)="retry()">Volver a intentar</button>
+    </div>
+  } @else if (summary(); as data) {
+    <section class="dashboard-metrics" aria-label="Indicadores de tickets">
+      <app-metric-card id="dashboard-total" class="metric-primary" label="Total de tickets" [value]="data.total"
+        [supportingText]="isSupport() ? 'Tickets que tienes asignados' : 'Solicitudes registradas con tu cuenta'" />
+      <app-metric-card id="dashboard-active-critical" [class.metric-urgent]="data.activeCritical > 0"
+        label="Críticos activos" [value]="data.activeCritical" supportingText="Prioridad crítica, abiertos o en progreso" />
+    </section>
+
+    <div class="distribution-grid">
+      <section class="panel content-panel" aria-labelledby="dashboard-status-heading">
+        <h2 id="dashboard-status-heading">Tickets por estado</h2>
+        <ul class="distribution-list" role="list">
+          @for (status of statuses; track status) {
+            <li>
+              <span>{{ statusLabels[status] }}</span>
+              <meter class="distribution-meter status-meter" [attr.data-status]="status" min="0" [max]="data.total || 1"
+                [value]="data.byStatus[status]" aria-hidden="true"></meter>
+              <strong>{{ data.byStatus[status] }}</strong>
+            </li>
+          }
+        </ul>
+      </section>
+      <section class="panel content-panel" aria-labelledby="dashboard-priority-heading">
+        <h2 id="dashboard-priority-heading">Tickets por prioridad</h2>
+        <ul class="distribution-list" role="list">
+          @for (priority of priorities; track priority) {
+            <li>
+              <span>{{ priorityLabels[priority] }}</span>
+              <meter class="distribution-meter" [attr.data-priority]="priority" min="0" [max]="data.total || 1"
+                [value]="data.byPriority[priority]" aria-hidden="true"></meter>
+              <strong>{{ data.byPriority[priority] }}</strong>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel recent-panel" aria-labelledby="recent-tickets-heading">
+      <header class="results-heading">
+        <h2 id="recent-tickets-heading">Tickets recientes</h2>
+        @if (data.recentTickets.length > 0) {
+          <a class="button button-quiet" routerLink="/tickets">Ir a la bandeja</a>
+        }
+      </header>
+      @if (data.recentTickets.length > 0) {
+        <app-ticket-table [tickets]="data.recentTickets" caption="Tickets recientes" />
+      } @else {
+        <div class="view-state">
+          <h3>{{ isSupport() ? 'Aún no tienes tickets asignados' : 'Aún no tienes tickets' }}</h3>
+          <p>{{ isSupport() ? 'Los tickets que los solicitantes compartan con soporte aparecerán aquí.' : 'Cuando crees una solicitud, aparecerá aquí junto con su estado y prioridad.' }}</p>
+        </div>
+      }
+    </section>
+  }
+</div>

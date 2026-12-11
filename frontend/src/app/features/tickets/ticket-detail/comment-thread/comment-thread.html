@@ -1,0 +1,44 @@
+<div class="comment-thread">
+  <h2 #commentsHeading id="comments-heading" tabindex="-1">Comentarios</h2>
+  @let empty = !loading() && !error() && comments().length === 0;
+  <p role="status" [class.loading-feedback]="loading()" [class.thread-empty]="empty"
+    [class.sr-only]="!loading() && !empty">
+    @if (loading()) {
+      <span aria-hidden="true"></span>Cargando comentarios…
+    } @else if (empty) {
+      Aún no hay comentarios.
+    }
+  </p>
+  @if (error(); as failure) {
+    <div class="notice notice-error" role="alert">
+      <p>{{ failure.message }}</p>
+      @if (failure.traceId) {
+        <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+      }
+    </div>
+    <button #retryCommentsButton class="button button-secondary" type="button" (click)="requestRetry()">
+      Volver a cargar comentarios
+    </button>
+  } @else if (!loading() && comments().length > 0) {
+    <ol class="comment-list" role="list">
+      @for (entry of comments(); track entry.id) {
+        @let support = entry.authorKind === 'Support';
+        <li class="comment-item" [class.comment-support]="support">
+          <div class="comment-meta">
+            <div class="comment-author">
+              <span class="comment-avatar" aria-hidden="true">{{ support ? 'ST' : 'SL' }}</span>
+              <div class="comment-byline">
+                <strong>{{ support ? 'Soporte' : 'Solicitante' }}</strong>
+                @if (entry.createdBy === viewerId()) {
+                  <span> (tú)</span>
+                }
+              </div>
+            </div>
+            <time [attr.datetime]="entry.createdAt">{{ entry.createdAt | date:'dd/MM/yyyy, HH:mm' }}</time>
+          </div>
+          <p class="comment-text">{{ entry.comment }}</p>
+        </li>
+      }
+    </ol>
+  }
+</div>

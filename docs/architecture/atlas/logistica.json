@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Logística · arquitectura propuesta, no implementada",
+    "locale": "es",
+    "output": "docs/architecture/atlas/logistica.html",
+    "quality_profile": "showcase",
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "mesa",
+      "type": "frontend",
+      "label": "Mesa operativa",
+      "sublabel": "Operadores y supervisores"
+    },
+    {
+      "id": "terceros",
+      "type": "external",
+      "label": "Terceros autorizados",
+      "sublabel": "Contrato y ámbito por acordar"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API de incidencias",
+      "sublabel": "Intención: validar rol y ámbito"
+    },
+    {
+      "id": "adaptador",
+      "type": "backend",
+      "label": "Adaptador de consulta",
+      "sublabel": "Contrato soportado por acordar"
+    },
+    {
+      "id": "java",
+      "type": "external",
+      "label": "Portal Java",
+      "sublabel": "Interfaz aún no inspeccionada"
+    },
+    {
+      "id": "registro",
+      "type": "database",
+      "label": "Registro local previsto",
+      "sublabel": "Incidencia e historial"
+    }
+  ],
+  "connections": [
+    {
+      "id": "mesa-api",
+      "from": "mesa",
+      "to": "api",
+      "label": "Alta o seguimiento",
+      "variant": "default"
+    },
+    {
+      "id": "terceros-api",
+      "from": "terceros",
+      "to": "api",
+      "label": "Consulta autorizada",
+      "variant": "default"
+    },
+    {
+      "id": "api-adaptador",
+      "from": "api",
+      "to": "adaptador",
+      "label": "Verifica referencia",
+      "variant": "default"
+    },
+    {
+      "id": "adaptador-java",
+      "from": "adaptador",
+      "to": "java",
+      "label": "Solo lectura",
+      "variant": "security"
+    },
+    {
+      "id": "api-registro",
+      "from": "api",
+      "to": "registro",
+      "label": "Alta verificada + historia",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "No implementado",
+      "items": [
+        "Caso documental del examen, separado del Helpdesk. No se recibió código, esquema ni contrato Java."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "No inventar validaciones",
+      "items": [
+        "Distinguir «no existe» de «no disponible». Sin una interfaz fiable no se valida la entrega ni se escribe en Java."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Consistencia propuesta",
+      "items": [
+        "Registrar incidencia e historial en una transacción. Medir ráfaga y latencia antes de decidir capacidad o añadir colas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "ticket": 301,
+  "dashboard": {
+    "initial": {
+      "total": 150,
+      "critical": 21
+    },
+    "beforeClose": {
+      "total": 151,
+      "critical": 22
+    },
+    "afterClose": {
+      "total": 151,
+      "critical": 21
+    }
+  },
+  "isolation": {
+    "requesterB": 404
+  },
+  "support": {
+    "granted": 200,
+    "editDenied": 403,
+    "statusDenied": 403,
+    "removed": 200,
+    "revokedRead": 404
+  },
+  "comments": {
+    "support": 901,
+    "requester": 902
+  },
+  "tests": {
+    "backend": 137,
+    "angular": 46,
+    "source": "acta de verificación del Tech Lead"
+  },
+  "chromium": "151.0.7922.34"
+}

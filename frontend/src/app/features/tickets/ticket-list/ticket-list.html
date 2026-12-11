@@ -1,0 +1,120 @@
+<div class="page-width workspace">
+  <header class="page-heading list-heading">
+    <div>
+      <h1>{{ isSupport() ? 'Tickets asignados' : 'Mis tickets' }}</h1>
+      <p>{{ isSupport() ? 'Consulta y comenta las solicitudes que tienes asignadas.' : 'Consulta tus solicitudes de soporte y su estado actual.' }}</p>
+    </div>
+    @if (!isSupport()) {
+      <a class="button button-primary" routerLink="/tickets/new">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Nuevo ticket
+      </a>
+    }
+  </header>
+
+  @let hasFilters = !!(filters.controls.q.value.trim() || filters.controls.status.value || filters.controls.priority.value);
+  @let page = result();
+  @let failure = error();
+  @let noMatches = hasFilters && !loading() && !failure && page?.total === 0;
+
+  <section class="panel" aria-labelledby="results-heading">
+    <form class="filter-bar" role="search" aria-label="Buscar y filtrar tickets" [formGroup]="filters">
+      <div class="field filter-search">
+        <label for="ticket-search">Buscar tickets</label>
+        <div class="search-field">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="10.75" cy="10.75" r="5.75" /><path d="m15 15 4 4" />
+          </svg>
+          <input class="control" id="ticket-search" type="search" formControlName="q" placeholder="Título o descripción" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="filter-status">Estado</label>
+        <select class="control" id="filter-status" formControlName="status">
+          <option value="">Todos los estados</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ statusLabels[status] }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-priority">Prioridad</label>
+        <select class="control" id="filter-priority" formControlName="priority">
+          <option value="">Todas las prioridades</option>
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ priorityLabels[priority] }}</option>
+          }
+        </select>
+      </div>
+      <button class="button button-quiet filter-clear" type="button" (click)="resetFilters()" [disabled]="!hasFilters">
+        Limpiar filtros
+      </button>
+    </form>
+
+    <div class="results-heading">
+      <h2 #resultsHeading id="results-heading" tabindex="-1">Bandeja de tickets</h2>
+      @if (!loading() && !failure && page) {
+        <p class="result-total">{{ page.total }} {{ page.total === 1 ? 'resultado' : 'resultados' }}</p>
+      }
+    </div>
+
+    <p class="sr-only" role="status">
+      @if (loading() && !hasFilters) {
+        Cargando tickets.
+      } @else if (!loading() && !failure && page && !noMatches) {
+        {{ page.total }} {{ page.total === 1 ? 'resultado' : 'resultados' }}.
+        @if (page.total > 0) { Página {{ page.page }} de {{ totalPages() }}. }
+      }
+    </p>
+
+    <app-context-toast class="results-toast" [message]="failure?.status === 404 ? 'No pudimos abrir tu bandeja' : null"
+      description="Vuelve a intentar cargar tus tickets." />
+    <app-context-toast class="results-toast" politeness="polite" [message]="noMatches ? 'No encontramos coincidencias' : null"
+      description="Prueba con otro texto o limpia los filtros." />
+
+    @if (loading()) {
+      <div class="view-state"><p class="loading-feedback"><span aria-hidden="true"></span>Cargando tickets…</p></div>
+    } @else if (failure) {
+      <div class="view-state">
+        @if (failure.status !== 404) {
+          <div class="notice notice-error" role="alert">
+            <h3>No se pudieron cargar los tickets</h3>
+            <p>{{ failure.message }}</p>
+            @if (failure.traceId) {
+              <p class="trace">ID de diagnóstico: <code>{{ failure.traceId }}</code></p>
+            }
+          </div>
+        }
+        <button class="button button-secondary" type="button" (click)="retry()">Volver a intentar</button>
+      </div>
+    } @else if (page) {
+      @if (page.items.length > 0) {
+        <app-ticket-table [tickets]="page.items" caption="Bandeja de tickets" />
+      } @else if (!noMatches) {
+        <div class="view-state">
+          <svg aria-hidden="true" class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 1 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 1 0 0-6V7Z" />
+            <path d="M10 10h5m-5 4h3" />
+          </svg>
+          @if (page.total > 0) {
+            <h3>No hay tickets en esta página</h3>
+            <button class="button button-secondary" type="button" (click)="goToPage(1)">Ir a la primera página</button>
+          } @else if (isSupport()) {
+            <h3>Aún no tienes tickets asignados</h3>
+            <p>Cuando un solicitante comparta un ticket con soporte, lo encontrarás aquí.</p>
+          } @else {
+            <h3>Aún no tienes tickets</h3>
+            <p>Crea tu primera solicitud para empezar a registrar y seguir su avance.</p>
+            <a class="button button-secondary" routerLink="/tickets/new">Crear un ticket</a>
+          }
+        </div>
+      }
+
+      @if (page.total > 0) {
+        <app-pagination [page]="page.page" [pageCount]="totalPages()" (pageChange)="goToPage($event)" />
+      }
+    }
+  </section>
+</div>

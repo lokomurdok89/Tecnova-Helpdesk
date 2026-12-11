@@ -1,0 +1,27 @@
+erDiagram
+    USERS {
+        int Id PK "IDENTITY"
+        nvarchar(254) Email UK "Obligatorio"
+        nvarchar(120) DisplayName "Obligatorio"
+    }
+    TICKETS {
+        int Id PK "IDENTITY"
+        nvarchar(120) Title "Minimo 5 con CHECK"
+        nvarchar(2000) Description "Minimo 10 con CHECK"
+        nvarchar(8) Priority "Low Medium High Critical"
+        nvarchar(10) Status "Open InProgress Resolved Closed"
+        datetime2(3) CreatedAt "UTC por convención"
+        datetime2(3) UpdatedAt "No anterior a CreatedAt"
+        int CreatedBy FK
+    }
+    COMMENTS {
+        int Id PK "IDENTITY"
+        int TicketId FK
+        nvarchar(1000) Text "Minimo 2 con CHECK"
+        datetime2(3) CreatedAt "UTC por convención"
+        int CreatedBy FK
+    }
+
+    USERS ||..o{ TICKETS : crea
+    USERS ||..o{ COMMENTS : escribe
+    TICKETS ||..o{ COMMENTS : contiene

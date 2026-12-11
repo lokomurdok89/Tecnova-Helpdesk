@@ -1,0 +1,59 @@
+classDiagram
+    direction LR
+    class Ticket {
+        +int Id
+        +string Title
+        +string Description
+        +TicketPriority Priority
+        +TicketStatus Status
+        +DateTimeOffset CreatedAt
+        +DateTimeOffset UpdatedAt
+        +string CreatedBy
+        +int LastStatusSequence
+        +string SupportUserId
+        +Create()
+        +Restore()
+        +UpdateDetails() bool
+        +ChangeStatus()
+        +AssignSupport()
+    }
+    class TicketStatusTransition {
+        +int TicketId
+        +int Sequence
+        +TicketStatus FromStatus
+        +TicketStatus ToStatus
+        +DateTimeOffset ChangedAt
+        +string ChangedBy
+    }
+    class CommentText {
+        <<valueObject>>
+        +string Value
+        +IsValid() bool
+    }
+    class TicketPriority {
+        <<enumeration>>
+        Low
+        Medium
+        High
+        Critical
+    }
+    class TicketStatus {
+        <<enumeration>>
+        Open
+        InProgress
+        Resolved
+        Closed
+    }
+    class UserRole {
+        <<enumeration>>
+        Requester
+        Support
+    }
+    class InvalidTicketStatusTransitionException
+    Ticket --> TicketPriority : prioridad
+    Ticket --> TicketStatus : estado actual
+    Ticket ..> TicketStatusTransition : emite transiciones nuevas
+    Ticket ..> InvalidTicketStatusTransitionException : rechaza transición
+    TicketStatusTransition --> TicketStatus : origen y destino
+    note for Ticket "SupportUserId puede ser nulo; el agregado no consulta usuarios."
+    note for CommentText "Texto no blanco de 2 a 1000 caracteres."

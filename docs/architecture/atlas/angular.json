@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Angular · contenedores y presentación",
+    "locale": "es",
+    "output": "docs/architecture/atlas/angular.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "resumen",
+      "type": "frontend",
+      "label": "DashboardPage",
+      "sublabel": "Consulta y estados del resumen"
+    },
+    {
+      "id": "bandeja",
+      "type": "frontend",
+      "label": "TicketList",
+      "sublabel": "Filtros y página"
+    },
+    {
+      "id": "detalle",
+      "type": "frontend",
+      "label": "TicketDetail",
+      "sublabel": "Capacidades y casos de uso"
+    },
+    {
+      "id": "tabla",
+      "type": "frontend",
+      "label": "TicketTable",
+      "sublabel": "Filas tipadas compartidas"
+    },
+    {
+      "id": "metrica",
+      "type": "frontend",
+      "label": "MetricCard",
+      "sublabel": "Etiqueta y valor"
+    },
+    {
+      "id": "paginador",
+      "type": "frontend",
+      "label": "Pagination",
+      "sublabel": "Emite pageChange"
+    },
+    {
+      "id": "hilo",
+      "type": "frontend",
+      "label": "CommentThread",
+      "sublabel": "Presenta conversación"
+    },
+    {
+      "id": "compositor",
+      "type": "frontend",
+      "label": "CommentForm",
+      "sublabel": "Emite publish"
+    }
+  ],
+  "connections": [
+    {
+      "id": "resumen-tabla",
+      "from": "resumen",
+      "to": "tabla",
+      "label": "Recientes",
+      "variant": "default"
+    },
+    {
+      "id": "bandeja-tabla",
+      "from": "bandeja",
+      "to": "tabla",
+      "label": "Página",
+      "variant": "default"
+    },
+    {
+      "id": "resumen-metrica",
+      "from": "resumen",
+      "to": "metrica",
+      "label": "KPI real",
+      "variant": "default"
+    },
+    {
+      "id": "bandeja-paginador",
+      "from": "bandeja",
+      "to": "paginador",
+      "label": "Página y total",
+      "variant": "default"
+    },
+    {
+      "id": "detalle-hilo",
+      "from": "detalle",
+      "to": "hilo",
+      "label": "Comentarios",
+      "variant": "default"
+    },
+    {
+      "id": "detalle-compositor",
+      "from": "detalle",
+      "to": "compositor",
+      "label": "Formulario y estado",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Contenedores",
+      "items": [
+        "Coordinan estado, servicios y navegación. Dashboard y bandeja comparten la tabla sin compartir consulta."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Presentación",
+      "items": [
+        "Inputs tipados hacia la vista. Pagination y CommentForm emiten eventos que decide su contenedor; las piezas no llaman a HTTP."
+      ]
+    }
+  ]
+}

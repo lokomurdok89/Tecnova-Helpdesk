@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor A as Solicitante propietario
+    actor B as Otro solicitante
+    actor S as Soporte
+    participant Api as API con JWT
+    participant Scope as Cuenta habilitada y ámbito del ticket
+    participant Db as SQLite
+
+    Note over Api,Scope: Cada operación protegida usa el sub validado y consulta la cuenta vigente
+    B->>Api: GET detalle ajeno
+    Api->>Scope: No es propietario ni soporte asignado
+    Api-->>B: 404 Ticket no encontrado
+    A->>Api: PUT /api/tickets/{id}/support sin destinatario
+    Api->>Scope: Visibilidad y acción de propietario en transacción
+    alt Exactamente una cuenta Support habilitada
+        Api->>Db: Asigna si cambia el destinatario y confirma
+        Api-->>A: 200 con capacidades actualizadas
+        S->>Api: GET listado o dashboard
+        Api->>Scope: Filtra por asignación antes de contar o paginar
+        Api-->>S: Solo tickets asignados
+        S->>Api: POST comentario, incluso si el ticket está cerrado
+        Api->>Scope: Comprueba alcance dentro de la escritura
+        Api->>Db: Guarda autor y rol histórico Support
+        Api-->>S: 201 tras confirmar
+        S->>Api: PUT edición o PATCH estado del ticket visible
+        Api-->>S: 403 sin modificar el ticket
+        A->>Api: DELETE /api/tickets/{id}/support
+        Api->>Db: Retira asignación y conserva comentarios
+        Api-->>A: 200 con capacidades actualizadas
+        S->>Api: Siguiente consulta o escritura con el mismo JWT
+        Api->>Scope: Ya no está asignado
+        Api-->>S: Mismo 404
+    else Ninguna o varias cuentas Support habilitadas
+        Api-->>A: 409 específico sin asignar
+    end

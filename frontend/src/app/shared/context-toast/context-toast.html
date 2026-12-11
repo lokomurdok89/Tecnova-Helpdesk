@@ -1,0 +1,21 @@
+<div [attr.aria-live]="politeness()" aria-atomic="true">
+  @if (message(); as text) {
+    <div class="context-toast notice" [class.notice-error]="politeness() === 'assertive'">
+      <svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9" />
+        @if (politeness() === 'assertive') {
+          <path d="M12 8v4m0 4h.01" />
+        } @else {
+          <path d="M12 11v5m0-8h.01" />
+        }
+      </svg>
+      <div>
+        <strong>{{ text }}</strong>
+        @if (description(); as hint) {
+          <p class="context-toast-hint">{{ hint }}</p>
+        }
+      </div>
+    </div>
+  }
+</div>

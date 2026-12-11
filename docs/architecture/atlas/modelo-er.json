@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "SQLite · modelo entidad–relación",
+    "locale": "es",
+    "output": "docs/architecture/atlas/modelo-er.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapY": 70,
+    "gapX": 135
+  },
+  "entities": [
+    {
+      "id": "Users",
+      "label": "Users",
+      "tag": "Identidad",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "DisplayName",
+          "type": "TEXT"
+        },
+        {
+          "name": "Email",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "IsEnabled",
+          "type": "INTEGER"
+        },
+        {
+          "name": "PasswordHash",
+          "type": "TEXT"
+        },
+        {
+          "name": "Role",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "Tickets",
+      "label": "Tickets",
+      "tag": "Seguimiento",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "Title",
+          "type": "TEXT"
+        },
+        {
+          "name": "Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Priority",
+          "type": "TEXT"
+        },
+        {
+          "name": "Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "CreatedAt",
+          "type": "INTEGER"
+        },
+        {
+          "name": "UpdatedAt",
+          "type": "INTEGER"
+        },
+        {
+          "name": "CreatedBy",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "Users.Id"
+        },
+        {
+          "name": "SupportUserId",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "Users.Id"
+        },
+        {
+          "name": "LastStatusSequence",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "Comments",
+      "label": "Comments",
+      "tag": "Conversación",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "TicketId",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "Tickets.Id"
+        },
+        {
+          "name": "Text",
+          "type": "TEXT"
+        },
+        {
+          "name": "CreatedAt",
+          "type": "INTEGER"
+        },
+        {
+          "name": "CreatedBy",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "Users.Id"
+        },
+        {
+          "name": "AuthorKind",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "TicketStatusTransitions",
+      "label": "TicketStatusTransitions",
+      "tag": "Auditoría",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "TicketId",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "Tickets.Id"
+        },
+        {
+          "name": "Sequence",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "FromStatus",
+          "type": "TEXT"
+        },
+        {
+          "name": "ToStatus",
+          "type": "TEXT"
+        },
+        {
+          "name": "ChangedAt",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "Users.Id"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ticket-owner",
+      "from": "Tickets",
+      "to": "Users",
+      "label": "Propietario",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "ticket-support",
+      "from": "Tickets",
+      "to": "Users",
+      "label": "Soporte",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "comment-ticket",
+      "from": "Comments",
+      "to": "Tickets",
+      "label": "Pertenece",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "comment-user",
+      "from": "Comments",
+      "to": "Users",
+      "label": "Escribe",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "status-ticket",
+      "from": "TicketStatusTransitions",
+      "to": "Tickets",
+      "label": "Registra",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "status-user",
+      "from": "TicketStatusTransitions",
+      "to": "Users",
+      "label": "Cambia",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": false,
+      "identifying": false
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Identidad y asignación",
+      "items": [
+        "Email es único. Cada ticket tiene un propietario; SupportUserId puede ser nulo y apunta a una cuenta de soporte cuando está asignado."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Conversación y auditoría",
+      "items": [
+        "AuthorKind conserva el rol al publicar. Las transiciones usan PK compuesta TicketId + Sequence; actualizar estado persiste las nuevas filas junto con el ticket."
+      ]
+    }
+  ]
+}

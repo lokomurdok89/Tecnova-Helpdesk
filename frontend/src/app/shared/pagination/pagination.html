@@ -1,0 +1,11 @@
+<nav class="pager" aria-label="Paginación de tickets">
+  <p><strong>Página {{ page() }}</strong> de {{ pageCount() }}</p>
+  <div class="pager-actions">
+    <button class="button button-secondary" type="button" (click)="pageChange.emit(page() - 1)" [disabled]="page() <= 1">
+      Anterior
+    </button>
+    <button class="button button-secondary" type="button" (click)="pageChange.emit(page() + 1)" [disabled]="page() >= pageCount()">
+      Siguiente
+    </button>
+  </div>
+</nav>

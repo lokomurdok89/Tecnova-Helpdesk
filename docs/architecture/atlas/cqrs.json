@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CQRS · cambio de estado de un ticket",
+    "locale": "es",
+    "output": "docs/architecture/atlas/cqrs.html",
+    "quality_profile": "showcase",
+    "parentHref": "general.html",
+    "column_fit": "spread",
+    "viewBox": [
+      1040,
+      610
+    ]
+  },
+  "participants": [
+    {
+      "id": "mesa",
+      "type": "frontend",
+      "label": "Angular",
+      "sublabel": "Detalle del ticket"
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "TicketsController",
+      "sublabel": "Adaptador HTTP"
+    },
+    {
+      "id": "pipe",
+      "type": "security",
+      "label": "Pipeline MediatR",
+      "sublabel": "Acceso y validación"
+    },
+    {
+      "id": "handler",
+      "type": "backend",
+      "label": "Handler de estado",
+      "sublabel": "Coordina escritura"
+    },
+    {
+      "id": "ticket",
+      "type": "backend",
+      "label": "Ticket",
+      "sublabel": "Reglas del agregado"
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "EF Core / SQLite",
+      "sublabel": "Archivo persistido"
+    }
+  ],
+  "messages": [
+    {
+      "id": "paso-1",
+      "from": "mesa",
+      "to": "http",
+      "y": 160,
+      "label": "PATCH /api/tickets/{id}/status",
+      "variant": "default"
+    },
+    {
+      "id": "paso-2",
+      "from": "http",
+      "to": "pipe",
+      "y": 190,
+      "label": "Envía el comando",
+      "variant": "default"
+    },
+    {
+      "id": "paso-3",
+      "from": "pipe",
+      "to": "store",
+      "y": 220,
+      "label": "Abre transacción inmediata",
+      "variant": "security"
+    },
+    {
+      "id": "paso-4",
+      "from": "pipe",
+      "to": "store",
+      "y": 250,
+      "label": "Verifica actor y visibilidad",
+      "variant": "security"
+    },
+    {
+      "id": "paso-5",
+      "from": "pipe",
+      "to": "handler",
+      "y": 280,
+      "label": "Si es propio y válido",
+      "variant": "emphasis"
+    },
+    {
+      "id": "paso-6",
+      "from": "handler",
+      "to": "ticket",
+      "y": 310,
+      "label": "ChangeStatus(...)",
+      "variant": "default"
+    },
+    {
+      "id": "paso-7",
+      "from": "ticket",
+      "to": "handler",
+      "y": 340,
+      "label": "Transiciones de dominio",
+      "variant": "return"
+    },
+    {
+      "id": "paso-8",
+      "from": "handler",
+      "to": "store",
+      "y": 370,
+      "label": "Guarda ticket y transiciones si hay cambios",
+      "variant": "default"
+    },
+    {
+      "id": "paso-9",
+      "from": "handler",
+      "to": "pipe",
+      "y": 400,
+      "label": "Ticket resultante",
+      "variant": "return"
+    },
+    {
+      "id": "paso-10",
+      "from": "pipe",
+      "to": "store",
+      "y": 430,
+      "label": "Confirma la transacción",
+      "variant": "emphasis"
+    },
+    {
+      "id": "paso-11",
+      "from": "pipe",
+      "to": "http",
+      "y": 460,
+      "label": "Ticket confirmado",
+      "variant": "return"
+    },
+    {
+      "id": "paso-12",
+      "from": "http",
+      "to": "mesa",
+      "y": 490,
+      "label": "200 · DTO del ticket",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Una escritura atómica",
+      "items": [
+        "El pipeline inicia una transacción inmediata antes de comprobar visibilidad y permiso. Después valida e invoca el handler. La transacción se confirma antes del 200."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sin escrituras parciales",
+      "items": [
+        "El mismo estado no agrega transiciones ni modifica la fecha. Una transición inválida causa 409; no se confirman cambios."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Lado de consulta",
+      "items": [
+        "El dashboard usa un IRequestHandler de lectura: aplica el ámbito, agrega en SQLite y devuelve un DTO. No pasa por la escritura ilustrada."
+      ]
+    }
+  ]
+}

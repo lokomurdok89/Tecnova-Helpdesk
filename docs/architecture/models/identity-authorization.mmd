@@ -1,0 +1,45 @@
+sequenceDiagram
+    actor User as Solicitante o soporte
+    participant Angular as Angular
+    participant Api as API y autenticación JWT
+    participant Identity as Verificador y directorio de cuentas
+    participant Access as TicketAccess y consulta por ámbito
+    participant Store as SQLite
+
+    User->>Angular: Ingresa identificador y contraseña
+    Angular->>Api: POST /api/auth/login
+    Api->>Identity: Verifica credenciales de cuenta habilitada
+    Identity->>Store: Lee la cuenta y el hash persistido
+    Note over Identity: Comprueba la contraseña sin guardar el valor recibido
+    alt Credenciales válidas
+        Identity-->>Api: Identidad validada
+        Api-->>Angular: JWT firmado con sub y vencimiento
+        Angular->>Api: GET /api/session con JWT
+        Api->>Api: Comprueba firma, emisor, audiencia y vigencia
+        Api->>Identity: Consulta cuenta habilitada para el sub
+        Identity-->>Api: Identidad y rol vigentes
+        Api-->>Angular: Id, nombre visible y rol
+        Angular->>Angular: Conserva token y perfil en memoria
+        Angular->>Api: Operación protegida con Bearer JWT
+        Api->>Api: Valida el token nuevamente
+        alt JWT ausente, inválido o vencido
+            Api-->>Angular: 401
+        else JWT válido
+            Api->>Access: Sub validado, recurso y acción solicitada
+            Access->>Identity: Comprueba cuenta habilitada y rol
+            alt Cuenta no habilitada
+                Api-->>Angular: 401
+            else Cuenta habilitada
+                Access->>Store: Filtra por propietario o asignación actual
+                alt Ticket ajeno, no asignado o inexistente
+                    Api-->>Angular: Mismo 404 para las tres causas
+                else Ticket visible pero acción no permitida
+                    Api-->>Angular: 403
+                else Actor autorizado
+                    Api-->>Angular: Resultado según operación
+                end
+            end
+        end
+    else Credenciales rechazadas
+        Api-->>Angular: 401 sin distinguir cuenta de contraseña
+    end
