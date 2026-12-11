@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="assets/tecnova-readme.svg" alt="" width="800">
+<img src="assets/tecnova-readme.svg" alt="" width="640">
 
 # Tecnova Helpdesk
 
-**Prueba técnica Full Stack · Mesa de ayuda**
-
-Registra incidencias, conversa con soporte y decide quién puede acceder a cada ticket.
+<p><strong>Prueba técnica Full Stack · Mesa de ayuda</strong><br>Registra incidencias, conversa con soporte y decide quién puede acceder a cada ticket.</p>
 
 <p>
   <img src="assets/readme-badges/dotnet.svg" alt=".NET 8">
@@ -19,7 +17,7 @@ Registra incidencias, conversa con soporte y decide quién puede acceder a cada 
   <img src="assets/readme-badges/sql-server.svg" alt="SQL Server · ejercicio independiente">
 </p>
 
-[Demostración](#demo) · [Capturas](#capturas) · [Quick Start](#quick-start) · [Arquitectura](#arquitectura) · [Grafo del código](#grafo) · [Pruebas](#resultados-de-pruebas) · [Entregables](#entregables)
+[Demo](#demo) · [Entregables](#entregables) · [Quick Start](#quick-start) · [Capturas](#capturas) · [Archify](#arquitectura) · [Graphify](#grafo) · [Pruebas](#resultados-de-pruebas)
 
 <p><strong>183 pruebas automatizadas aprobadas</strong><br>
 137 .NET · 46 Angular · 13 operaciones API · 9 diagramas interactivos</p>
@@ -36,30 +34,42 @@ https://github.com/user-attachments/assets/ba6f8cc6-de94-4163-a58d-054d0184dab6
 
 Una incidencia de conectividad en recepción, de principio a fin: el solicitante la registra, concede acceso a soporte, conversa y conserva el historial después de retirar ese acceso. La demo usa datos sintéticos.
 
-## Capturas
+<a name="entregables"></a>
 
-<p align="center">
-  <a href="docs/ui-screenshots/dashboard-1440.png"><img src="docs/ui-screenshots/dashboard-1440.png" width="405" alt="Dashboard de escritorio con total, críticos activos, distribuciones y tickets recientes"></a>
-  <a href="docs/ui-screenshots/bandeja-1440.png"><img src="docs/ui-screenshots/bandeja-1440.png" width="405" alt="Bandeja de escritorio con búsqueda, filtros, estados, prioridades y paginación"></a>
-</p>
+## Entregables de la prueba técnica
 
-<p align="center"><sub>Dashboard y bandeja de escritorio. Selecciona una captura para abrirla a tamaño completo.</sub></p>
+<table width="100%" role="presentation">
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/readme-portal/backend.svg" width="30" height="30" alt=""><br>
+      <strong>01 · Backend .NET</strong><br>
+      API REST con Clean Architecture, CQRS y MediatR. Validación, persistencia y seguridad por recurso.<br>
+      <a href="docs/backend-decisions.md">Decisiones de backend →</a>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/readme-portal/frontend.svg" width="30" height="30" alt=""><br>
+      <strong>02 · Frontend Angular</strong><br>
+      Dashboard, formularios y componentes reutilizables con Angular 21 y Tailwind CSS.<br>
+      <a href="docs/frontend-notes.md">Guía de frontend →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/readme-portal/datos.svg" width="30" height="30" alt=""><br>
+      <strong>03 · SQL Server</strong><br>
+      Modelo, 4 consultas y 2 índices. <strong>94,2 % menos lecturas lógicas:</strong> de 1.429 a 83 en laboratorio.<br>
+      <a href="db/README.md#resultados-medidos">Medición SQL →</a>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/readme-portal/logistica.svg" width="30" height="30" alt=""><br>
+      <strong>04 · Caso logístico</strong><br>
+      Requisitos y arquitectura para entregas fallidas, con dos ADR y un sprint Scrum. Propuesta, no implementación.<br>
+      <a href="docs/logistics/README.md">Propuesta logística →</a>
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <a href="docs/ui-screenshots/conversacion-390.png"><img src="docs/ui-screenshots/conversacion-390.png" width="228" alt="En móvil, el detalle muestra comentarios identificados como Soporte y Solicitante, y las acciones del propietario"></a>
-  <br><sub>Conversación móvil · 390 px</sub>
-</p>
-
-<a name="recorrido"></a>
-
-## Funcionalidades
-
-| Desde la mesa de ayuda | Qué puedes hacer |
-|---|---|
-| **Dashboard** | Consultar el total, los críticos activos, la distribución por estado y prioridad y los cinco tickets recientes. Solo se cuentan tickets visibles para tu cuenta. |
-| **Tickets y bandeja** | Crear y editar tus incidencias, avanzar su estado y encontrarlas por título o descripción, con filtros de estado y prioridad y paginación. |
-| **Conversación y soporte** | Compartir un ticket con soporte para que lo consulte y comente. Retirar su acceso no elimina las respuestas. |
-| **Acceso seguro y vista móvil** | El servidor verifica permisos por operación. La interfaz se adapta al móvil y distingue la autoría con texto, no solo con color. |
+[**Leer el enunciado original**](docs/Examen_Tecnico_Fullstack_NET_Frontend.md). El apartado práctico pide .NET 8. La medición de SQL Server no corresponde a la API ni a la SQLite del Helpdesk.
 
 ## Quick Start
 
@@ -107,29 +117,6 @@ Desde la raíz, el arranque compila Angular y .NET, aplica las migraciones e ini
 
 Contraseña pública de las tres cuentas: `1234567890`, **solo para la demo local**. El [seed](backend/src/Helpdesk.Infrastructure/Persistence/Seeders/DataSeeder.cs) no restablece cuentas existentes. La [configuración Demo](backend/src/Helpdesk.Api/appsettings.Demo.json) no guarda la firma JWT en Git: se genera al iniciar y, tras reiniciar, debes iniciar sesión otra vez.
 
-## 🤖 AI-Assisted Setup
-
-Copia este prompt en un agente con terminal. La aplicación no necesita plugins ni configuraciones globales de agentes.
-
-```text
-Instala Tecnova Helpdesk para evaluación local. Usa la ruta Git, URL o ZIP que
-te facilité. Si no la tienes, pídemela; no inventes un remoto. Clona en una
-carpeta nueva (o extrae el ZIP) y lee README.md y AGENTS.md de esa copia.
-Verifica Windows, PowerShell, .NET 8, Node y npm según Quick Start. No instales
-herramientas sin permiso. Pregúntame si quiero iniciar sin tickets o con una muestra sintética. Si elijo muestra, añade -SampleData a los scripts Start, Test y Stop; si no, omítelo. En la raíz ejecuta ./scripts/Start-Helpdesk.ps1 con
-acceso a NuGet y npm. Si los puertos están ocupados, elige dos puertos libres
-con -ApiPort y -WebPort, sin detener servicios ajenos. Usa solo loopback.
-Ejecuta ./scripts/Test-Helpdesk.ps1: comprueba Angular, API, Swagger y acceso
-de las tres cuentas a sus dashboards. Déjala funcionando. Informa las URLs,
-los usuarios, dónde está su clave pública y cómo ejecutar Stop-Helpdesk.ps1.
-No cambies código ni políticas, no borres datos y no imprimas JWT ni firmas.
-Si algo falla, indica el paso y el error sin secretos; no declares éxito.
-Si eliges clonar desde GitHub, usa este remoto autorizado (requiere acceso):
-https://github.com/lokomurdok89/Tecnova-Helpdesk.git
-```
-
-## Instalación manual
-
 <details>
 <summary><strong>Instalación manual: comandos para dos terminales</strong></summary>
 
@@ -174,105 +161,122 @@ Si escoges otro puerto API, cambia también el origen del proxy. En modo manual,
 
 </details>
 
+## 🤖 AI-Assisted Setup
+
+Copia este prompt en un agente con terminal. La aplicación no necesita plugins ni configuraciones globales de agentes.
+
+```text
+Instala Tecnova Helpdesk para evaluación local. Usa la ruta Git, URL o ZIP que
+te facilité. Si no la tienes, pídemela; no inventes un remoto. Clona en una
+carpeta nueva (o extrae el ZIP) y lee README.md y AGENTS.md de esa copia.
+Verifica Windows, PowerShell, .NET 8, Node y npm según Quick Start. No instales
+herramientas sin permiso. Pregúntame si quiero iniciar sin tickets o con una muestra sintética. Si elijo muestra, añade -SampleData a los scripts Start, Test y Stop; si no, omítelo. En la raíz ejecuta ./scripts/Start-Helpdesk.ps1 con
+acceso a NuGet y npm. Si los puertos están ocupados, elige dos puertos libres
+con -ApiPort y -WebPort, sin detener servicios ajenos. Usa solo loopback.
+Ejecuta ./scripts/Test-Helpdesk.ps1: comprueba Angular, API, Swagger y acceso
+de las tres cuentas a sus dashboards. Déjala funcionando. Informa las URLs,
+los usuarios, dónde está su clave pública y cómo ejecutar Stop-Helpdesk.ps1.
+No cambies código ni políticas, no borres datos y no imprimas JWT ni firmas.
+Si algo falla, indica el paso y el error sin secretos; no declares éxito.
+Si eliges clonar desde GitHub, usa este remoto autorizado (requiere acceso):
+https://github.com/lokomurdok89/Tecnova-Helpdesk.git
+```
+
+## Capturas
+
+<p align="center">
+  <a href="docs/ui-screenshots/dashboard-1440.png"><img src="docs/ui-screenshots/dashboard-1440.png" width="405" alt="Dashboard de escritorio con total, críticos activos, distribuciones y tickets recientes"></a>
+  <a href="docs/ui-screenshots/bandeja-1440.png"><img src="docs/ui-screenshots/bandeja-1440.png" width="405" alt="Bandeja de escritorio con búsqueda, filtros, estados, prioridades y paginación"></a>
+</p>
+
+<p align="center"><sub>Dashboard y bandeja de escritorio. Selecciona una captura para abrirla a tamaño completo.</sub></p>
+
+<p align="center">
+  <a href="docs/ui-screenshots/conversacion-390.png"><img src="docs/ui-screenshots/conversacion-390.png" width="228" alt="En móvil, el detalle muestra comentarios identificados como Soporte y Solicitante, y las acciones del propietario"></a>
+  <br><sub>Conversación móvil · 390 px</sub>
+</p>
+
+<a name="recorrido"></a>
+
+El dashboard resume los tickets visibles. En la bandeja puedes buscar por título o descripción, filtrar por estado y prioridad y cambiar de página. El detalle móvil identifica por texto a quien escribe cada comentario.
+
 ## Arquitectura
 
-![Mapa general: solicitante o soporte, Angular, API ASP.NET Core y persistencia EF Core con SQLite](docs/architecture/atlas/general.svg)
+**Clean Architecture + CQRS.** La API adapta HTTP; Application coordina consultas y comandos con MediatR y FluentValidation; Domain protege las reglas; Infrastructure persiste con EF Core y SQLite. En Angular, los contenedores coordinan navegación, estado y HTTP; los componentes de presentación reutilizan tabla, paginación, métricas e hilo.
 
-**Mapa general:** [Ver SVG](docs/architecture/atlas/general.svg) · [Abrir visor HTML](docs/architecture/atlas/general.html) · [Ver fuente JSON](docs/architecture/atlas/general.json)
+**[Abrir el atlas de nueve diagramas](docs/architecture/atlas/index.html)** · [Contrato HTTP](docs/architecture/README.md#contrato-http). Para interactuar con el atlas o un visor, abre su archivo HTML en el navegador desde el clon. Los SVG se pueden consultar por separado.
 
-- **Clean Architecture.** La API adapta HTTP; Application coordina casos de uso; Domain protege las reglas; Infrastructure conecta EF Core con SQLite. Domain no depende de los adaptadores.
-- **CQRS, MediatR y FluentValidation.** Consultas y comandos tienen responsabilidades distintas. MediatR despacha los casos de uso y FluentValidation comprueba las entradas antes de ejecutarlos.
-- **Angular.** Los contenedores coordinan navegación, estado y HTTP. Los componentes de presentación reutilizan tabla, paginación, tarjetas de métricas y partes de la conversación.
+<table width="100%" role="presentation">
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Mapa general</strong><br>
+      <a href="docs/architecture/atlas/general.svg"><img src="docs/architecture/atlas/general.svg" width="100%" alt="Solicitante o soporte, Angular, API ASP.NET Core y persistencia EF Core con SQLite"></a><br>
+      <a href="docs/architecture/atlas/general.svg">SVG</a> · <a href="docs/architecture/atlas/general.html">Visor HTML</a> · <a href="docs/architecture/atlas/general.json">Fuente JSON</a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Capas y dependencias</strong><br>
+      <a href="docs/architecture/atlas/capas.svg"><img src="docs/architecture/atlas/capas.svg" width="100%" alt="Referencias entre API, Application, Domain e Infrastructure"></a><br>
+      <a href="docs/architecture/atlas/capas.svg">SVG</a> · <a href="docs/architecture/atlas/capas.html">Visor HTML</a> · <a href="docs/architecture/atlas/capas.json">Fuente JSON</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>JWT y autorización</strong><br>
+      <a href="docs/architecture/atlas/autorizacion.svg"><img src="docs/architecture/atlas/autorizacion.svg" width="100%" alt="JWT válido, cuenta habilitada, visibilidad del ticket y permiso por acción"></a><br>
+      <a href="docs/architecture/atlas/autorizacion.svg">SVG</a> · <a href="docs/architecture/atlas/autorizacion.html">Visor HTML</a> · <a href="docs/architecture/atlas/autorizacion.json">Fuente JSON</a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Composición Angular</strong><br>
+      <a href="docs/architecture/atlas/angular.svg"><img src="docs/architecture/atlas/angular.svg" width="100%" alt="Dashboard y bandeja comparten tabla; detalle compone hilo y formulario"></a><br>
+      <a href="docs/architecture/atlas/angular.svg">SVG</a> · <a href="docs/architecture/atlas/angular.html">Visor HTML</a> · <a href="docs/architecture/atlas/angular.json">Fuente JSON</a>
+    </td>
+  </tr>
+</table>
 
-[Contrato de las 13 operaciones](docs/architecture/README.md#contrato-http) · [Swagger local](http://127.0.0.1:5080/swagger/)
-
-### Galería Archify
-
-**[Abrir el atlas de nueve diagramas](docs/architecture/atlas/index.html)** · [Decisiones backend](docs/backend-decisions.md) · [Notas Angular](docs/frontend-notes.md)
-
-Los SVG se pueden consultar sin abrir el visor. Si GitHub muestra el HTML como código, abre el archivo `.html` en el navegador desde el clon.
+### Cinco diagramas de detalle
 
 <details>
-<summary>Backend y dominio · capas, CQRS y estados</summary>
+<summary>Secuencia CQRS</summary>
 
-**Capas y dependencias.** Las flechas muestran referencias de código, no tráfico en ejecución.
+![Un cambio de estado, desde la petición hasta la confirmación en SQLite.](docs/architecture/atlas/cqrs.svg)
 
-![Dependencias entre API, Application, Domain e Infrastructure](docs/architecture/atlas/capas.svg)
-
-[Ver SVG](docs/architecture/atlas/capas.svg) · [Abrir visor HTML](docs/architecture/atlas/capas.html) · [Ver fuente JSON](docs/architecture/atlas/capas.json)
-
-**Secuencia CQRS.** Sigue un cambio de estado desde Angular hasta la confirmación de la escritura.
-
-![Secuencia de un cambio de estado: petición HTTP, pipeline MediatR, reglas de dominio y confirmación en SQLite](docs/architecture/atlas/cqrs.svg)
-
-[Ver SVG](docs/architecture/atlas/cqrs.svg) · [Abrir visor HTML](docs/architecture/atlas/cqrs.html) · [Ver fuente JSON](docs/architecture/atlas/cqrs.json)
-
-**Ciclo del ticket.** Muestra las transiciones válidas y por qué un ticket cerrado no se reabre.
-
-![Transiciones de Open a InProgress, Resolved y Closed, con retorno de Resolved a InProgress](docs/architecture/atlas/ciclo.svg)
-
-[Ver SVG](docs/architecture/atlas/ciclo.svg) · [Abrir visor HTML](docs/architecture/atlas/ciclo.html) · [Ver fuente JSON](docs/architecture/atlas/ciclo.json)
+[SVG](docs/architecture/atlas/cqrs.svg) · [Visor HTML](docs/architecture/atlas/cqrs.html) · [Fuente JSON](docs/architecture/atlas/cqrs.json)
 
 </details>
 
 <details>
-<summary>Seguridad · JWT y colaboración con soporte</summary>
+<summary>Colaboración con soporte</summary>
 
-**JWT y autorización.** Separa el inicio de sesión válido de la visibilidad del ticket y del permiso para actuar.
+![Concesión de acceso, comentario de soporte y revocación sin borrar el hilo.](docs/architecture/atlas/colaboracion.svg)
 
-![Ruta protegida que distingue JWT válido, cuenta habilitada, ticket visible y permiso para la acción](docs/architecture/atlas/autorizacion.svg)
-
-[Ver SVG](docs/architecture/atlas/autorizacion.svg) · [Abrir visor HTML](docs/architecture/atlas/autorizacion.html) · [Ver fuente JSON](docs/architecture/atlas/autorizacion.json)
-
-**Colaboración con soporte.** Conceder y revocar acceso no cambia la propiedad ni borra los comentarios.
-
-![Secuencia de concesión, comentario de soporte, retirada del acceso y posterior rechazo de lectura](docs/architecture/atlas/colaboracion.svg)
-
-[Ver SVG](docs/architecture/atlas/colaboracion.svg) · [Abrir visor HTML](docs/architecture/atlas/colaboracion.html) · [Ver fuente JSON](docs/architecture/atlas/colaboracion.json)
+[SVG](docs/architecture/atlas/colaboracion.svg) · [Visor HTML](docs/architecture/atlas/colaboracion.html) · [Fuente JSON](docs/architecture/atlas/colaboracion.json)
 
 </details>
 
 <details>
-<summary>Interfaz y persistencia · Angular y SQLite</summary>
+<summary>Modelo de datos SQLite</summary>
 
-**Composición de Angular.** Distingue los contenedores que coordinan casos de uso de las piezas de presentación que reutilizan.
+![Usuarios, tickets, comentarios y transiciones del Helpdesk.](docs/architecture/atlas/modelo-er.svg)
 
-![Dashboard y bandeja comparten la tabla; el detalle compone el hilo y el formulario de comentarios](docs/architecture/atlas/angular.svg)
+[SVG](docs/architecture/atlas/modelo-er.svg) · [Visor HTML](docs/architecture/atlas/modelo-er.html) · [Fuente JSON](docs/architecture/atlas/modelo-er.json)
 
-[Ver SVG](docs/architecture/atlas/angular.svg) · [Abrir visor HTML](docs/architecture/atlas/angular.html) · [Ver fuente JSON](docs/architecture/atlas/angular.json)
+</details>
 
-**Modelo entidad–relación de SQLite.** Es el esquema del Helpdesk, no el del ejercicio independiente de SQL Server.
+<details>
+<summary>Ciclo del ticket</summary>
 
-![Modelo relacional SQLite con usuarios, tickets, comentarios y transiciones de estado](docs/architecture/atlas/modelo-er.svg)
+![Transiciones de Open a InProgress, Resolved y Closed; Closed no se reabre.](docs/architecture/atlas/ciclo.svg)
 
-[Ver SVG](docs/architecture/atlas/modelo-er.svg) · [Abrir visor HTML](docs/architecture/atlas/modelo-er.html) · [Ver fuente JSON](docs/architecture/atlas/modelo-er.json)
+[SVG](docs/architecture/atlas/ciclo.svg) · [Visor HTML](docs/architecture/atlas/ciclo.html) · [Fuente JSON](docs/architecture/atlas/ciclo.json)
 
 </details>
 
 <details>
 <summary>Logística · propuesta, no implementación</summary>
 
-**Incidencias por entregas fallidas.** Muestra la consulta de solo lectura al portal Java mediante un adaptador, sin asumir un contrato ya acordado.
+![Consulta de solo lectura al portal Java, con contrato de integración pendiente.](docs/architecture/atlas/logistica.svg)
 
-![Arquitectura propuesta con mesa de operación, API de incidencias, registro local y adaptador de consulta al portal Java](docs/architecture/atlas/logistica.svg)
-
-[Ver SVG](docs/architecture/atlas/logistica.svg) · [Abrir visor HTML](docs/architecture/atlas/logistica.html) · [Ver fuente JSON](docs/architecture/atlas/logistica.json)
-
-</details>
-
-<details>
-<summary>Ejemplo HTTP: crear y filtrar tickets</summary>
-
-```http
-POST /api/tickets
-Authorization: Bearer <token-local>
-Content-Type: application/json
-
-{"title":"Sin conexión en recepción","description":"El puesto de recepción no puede acceder a la red.","priority":"High"}
-
-GET /api/tickets?status=Open&priority=High&page=1&pageSize=10
-Authorization: Bearer <token-local>
-```
+[SVG](docs/architecture/atlas/logistica.svg) · [Visor HTML](docs/architecture/atlas/logistica.html) · [Fuente JSON](docs/architecture/atlas/logistica.json)
 
 </details>
 
@@ -280,27 +284,15 @@ Authorization: Bearer <token-local>
 
 ## Exploración del código · Graphify
 
-Archify explica cómo está diseñada la solución. Graphify muestra las relaciones que detecta entre los símbolos de la implementación: un punto representa un símbolo, una línea representa una relación y el color identifica su comunidad.
+<p align="center">
+  <a href="docs/architecture/graphify/grafo.png"><img src="docs/architecture/graphify/grafo.png" width="100%" alt="Grafo de código de Tecnova: 810 nodos conectados y agrupados por comunidad sobre fondo oscuro"></a>
+</p>
 
-[![Grafo real de Tecnova: 810 nodos conectados y agrupados por comunidad](docs/architecture/graphify/grafo.png)](docs/architecture/graphify/grafo.png)
+<p align="center"><strong>159</strong>&nbsp;archivos · <strong>810</strong>&nbsp;nodos · <strong>2.069</strong>&nbsp;relaciones · <strong>44</strong>&nbsp;comunidades</p>
 
-**159 archivos analizados · 810 nodos · 2.069 relaciones · 44 comunidades.** El corpus comprende C# de producción y TypeScript de la aplicación, cotejados con la revisión publicada. Se excluyeron pruebas, migraciones, seeding, ejemplos OpenAPI, documentación y dependencias. Una relación inferida no demuestra una llamada en ejecución.
+El grafo analiza C# de producción y TypeScript de la aplicación. Cada punto representa un símbolo y el color indica su comunidad. Se excluyeron pruebas, migraciones, seeding, ejemplos OpenAPI, documentación y dependencias. Una relación inferida no demuestra una llamada en ejecución.
 
-**[Explorador interactivo sin conexión](docs/architecture/graphify/explorar.html)** · Desde el clon, abre el HTML en tu navegador: filtra por comunidad, selecciona un nodo o busca un símbolo para seguir sus relaciones. GitHub muestra el archivo, pero no ejecuta el explorador.
-
-## Seguridad
-
-Angular conserva el **JWT en memoria** y lo envía en la cabecera HTTP, nunca en la URL. La API verifica la identidad y el rol vigente (**RBAC**), y comprueba el acceso al ticket en cada operación. Cambiar un ID en la URL no otorga acceso (**IDOR/BOLA**): se devuelve `404` si el recurso es ajeno o no existe; `403` si el recurso es visible pero la acción no está permitida; `401` sin autenticación válida.
-
-| Rol respecto al ticket | Leer y comentar | Editar, cambiar estado y gestionar soporte |
-|---|:---:|:---:|
-| Propietario | Sí | Sí |
-| Soporte asignado | Sí | No |
-| Otra cuenta o soporte sin asignación | No | No |
-
-El propietario puede asignar y revocar el acceso sin cambiar la autoría. La asignación requiere una única cuenta **Support** habilitada; con cero o varias, la API devuelve `409` sin modificar el ticket. La misma restricción de visibilidad delimita bandeja, totales, críticos activos, distribuciones y recientes. Un crítico activo es un ticket crítico abierto o en progreso.
-
-[Matriz completa de permisos](docs/architecture/README.md#seguridad)
+**[Abrir el explorador sin conexión](docs/architecture/graphify/explorar.html)** desde el clon para filtrar comunidades, buscar símbolos y seguir sus relaciones. El HTML no se ejecuta en el visor de archivos de GitHub.
 
 <a name="resultados-de-pruebas"></a>
 
@@ -328,32 +320,40 @@ npm.cmd test
 
 `Test-Helpdesk.ps1` verifica disponibilidad, las 13 operaciones de Swagger y los tres inicios de sesión. No sustituye las suites ni altera tickets.
 
-<a name="entregables"></a>
+## Seguridad
 
-## Entregables de la prueba técnica
+Angular conserva el **JWT en memoria** y lo envía en la cabecera HTTP, nunca en la URL. La API verifica la identidad y el rol vigente (**RBAC**), y comprueba el acceso al ticket en cada operación. Cambiar un ID en la URL no otorga acceso (**IDOR/BOLA**): se devuelve `404` si el recurso es ajeno o no existe; `403` si el recurso es visible pero la acción no está permitida; `401` sin autenticación válida.
 
-| Tarea del examen | Evidencia |
-|---|---|
-| **Backend · implementado** | [`backend/`](backend/) · [Controladores](backend/src/Helpdesk.Api/Controllers/) · [Decisiones y trade-offs](docs/backend-decisions.md) · [Pruebas](backend/tests/) |
-| **Frontend · implementado** | [`frontend/`](frontend/) · [Funcionalidades](frontend/src/app/features/) · [Estructura y mejoras futuras](docs/frontend-notes.md) |
-| **Base de datos · ejecutado** | [`db/`](db/) · [Modelo, consultas e índices](db/README.md) · [Planes e IO medidos](db/README.md#resultados-medidos) |
-| **Análisis de negocio · propuesta** | [`docs/`](docs/) · [Caso logístico, ADR y sprint](docs/logistics/README.md) |
+| Rol respecto al ticket | Leer y comentar | Editar, cambiar estado y gestionar soporte |
+|---|:---:|:---:|
+| Propietario | Sí | Sí |
+| Soporte asignado | Sí | No |
+| Otra cuenta o soporte sin asignación | No | No |
 
-[Enunciado original](docs/Examen_Tecnico_Fullstack_NET_Frontend.md). El apartado práctico exige .NET 8. Dashboard y colaboración son ampliaciones del Helpdesk; logística es un caso documental, no una funcionalidad implementada.
+El propietario puede asignar y revocar el acceso sin cambiar la autoría. La asignación requiere una única cuenta **Support** habilitada; con cero o varias, la API devuelve `409` sin modificar el ticket. La misma restricción de visibilidad delimita bandeja, totales, críticos activos, distribuciones y recientes. Un crítico activo es un ticket crítico abierto o en progreso.
 
-## Ejercicio SQL Server
+[Matriz completa de permisos](docs/architecture/README.md#seguridad)
 
-**De 1.429 a 83 lecturas lógicas** en el escenario medido en SQL Server. Es un resultado de laboratorio independiente: no es una medida de la API ni de SQLite, ni una garantía para otra distribución de datos.
+## Referencias complementarias
 
-El ejercicio entrega [DDL y restricciones](db/schema.sql), [cuatro consultas parametrizadas](db/queries.sql), [dos índices](db/indexes.sql) y un [benchmark reproducible](db/benchmark.sql). Las consultas cubren el listado filtrado y paginado, el top de creadores del último mes, la búsqueda por subcadena y los tickets atrasados no cerrados.
+- Código y notas: [backend](backend/) · [controladores](backend/src/Helpdesk.Api/Controllers/) · [pruebas .NET](backend/tests/) · [frontend](frontend/) · [features Angular](frontend/src/app/features/) · [documentación](docs/).
+- Ejercicio SQL Server: [DDL y restricciones](db/schema.sql) · [cuatro consultas](db/queries.sql) · [dos índices](db/indexes.sql) · [benchmark reproducible](db/benchmark.sql) · [modelo ER](docs/architecture/models/sql-er.svg).
 
-[Modelo entidad–relación (SVG)](docs/architecture/models/sql-er.svg) · [Resultados y planes](db/README.md#resultados-medidos)
+<details>
+<summary>Ejemplo HTTP: crear y filtrar tickets</summary>
 
-## Caso logístico
+```http
+POST /api/tickets
+Authorization: Bearer <token-local>
+Content-Type: application/json
 
-Propuesta para registrar, priorizar y auditar incidencias de entregas fallidas. Los dos ADR justifican un monolito modular con transacción local y un adaptador de solo lectura para el portal Java. El plan Scrum cubre un sprint de dos semanas, con historias, criterios y riesgos. No se inspeccionó ni se modificó el portal legado.
+{"title":"Sin conexión en recepción","description":"El puesto de recepción no puede acceder a la red.","priority":"High"}
 
-[Caso, ADR y planificación del sprint](docs/logistics/README.md) · [Diagrama de la propuesta](docs/architecture/atlas/logistica.html)
+GET /api/tickets?status=Open&priority=High&page=1&pageSize=10
+Authorization: Bearer <token-local>
+```
+
+</details>
 
 ## Autor
 
