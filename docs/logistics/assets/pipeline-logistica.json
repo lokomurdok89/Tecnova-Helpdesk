@@ -1,0 +1,201 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pipeline propuesto · de PR a producción",
+    "locale": "es",
+    "output": "pipeline-logistica.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "release",
+      "label": "Promoción por evidencia"
+    }
+  ],
+  "mainPath": [
+    "pr",
+    "build",
+    "analysis",
+    "unit",
+    "integration",
+    "staging",
+    "e2e",
+    "risk",
+    "approval",
+    "rollout",
+    "observe"
+  ],
+  "nodes": [
+    {
+      "id": "pr",
+      "lane": "release",
+      "col": 0,
+      "type": "external",
+      "label": "PR y revisión",
+      "sublabel": "Alcance y aceptación"
+    },
+    {
+      "id": "build",
+      "lane": "release",
+      "col": 0,
+      "type": "backend",
+      "label": "Build reproducible",
+      "sublabel": "Artefacto identificable"
+    },
+    {
+      "id": "analysis",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "Análisis estático",
+      "sublabel": "Calidad y dependencias"
+    },
+    {
+      "id": "unit",
+      "lane": "release",
+      "col": 0,
+      "type": "backend",
+      "label": "Pruebas unitarias",
+      "sublabel": "Backend y frontend"
+    },
+    {
+      "id": "integration",
+      "lane": "release",
+      "col": 0,
+      "type": "database",
+      "label": "Integración y contratos",
+      "sublabel": "HTTP, datos y Java"
+    },
+    {
+      "id": "staging",
+      "lane": "release",
+      "col": 0,
+      "type": "cloud",
+      "label": "Desplegar en staging",
+      "sublabel": "Mismo artefacto"
+    },
+    {
+      "id": "e2e",
+      "lane": "release",
+      "col": 0,
+      "type": "frontend",
+      "label": "E2E con Playwright",
+      "sublabel": "Recorridos por rol"
+    },
+    {
+      "id": "risk",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "Seguridad y rendimiento",
+      "sublabel": "Aislamiento y ráfagas"
+    },
+    {
+      "id": "approval",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "Aprobación de salida",
+      "sublabel": "UAT y evidencia"
+    },
+    {
+      "id": "rollout",
+      "lane": "release",
+      "col": 0,
+      "type": "cloud",
+      "label": "Despliegue progresivo",
+      "sublabel": "Ámbito piloto primero"
+    },
+    {
+      "id": "observe",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "Observar o revertir",
+      "sublabel": "Alarmas y rollback"
+    }
+  ],
+  "edges": [
+    {
+      "id": "pr_build",
+      "from": "pr",
+      "to": "build",
+      "variant": "emphasis"
+    },
+    {
+      "id": "build_analysis",
+      "from": "build",
+      "to": "analysis",
+      "variant": "emphasis"
+    },
+    {
+      "id": "analysis_unit",
+      "from": "analysis",
+      "to": "unit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "unit_integration",
+      "from": "unit",
+      "to": "integration",
+      "variant": "emphasis"
+    },
+    {
+      "id": "integration_staging",
+      "from": "integration",
+      "to": "staging",
+      "variant": "emphasis"
+    },
+    {
+      "id": "staging_e2e",
+      "from": "staging",
+      "to": "e2e",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2e_risk",
+      "from": "e2e",
+      "to": "risk",
+      "variant": "emphasis"
+    },
+    {
+      "id": "risk_approval",
+      "from": "risk",
+      "to": "approval",
+      "variant": "security"
+    },
+    {
+      "id": "approval_rollout",
+      "from": "approval",
+      "to": "rollout",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rollout_observe",
+      "from": "rollout",
+      "to": "observe",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Fallo de un gate",
+      "items": [
+        "Bloquear la promoción; corregir y reejecutar las verificaciones afectadas. No saltar controles ni aceptar fallos como éxito."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Después de desplegar",
+      "items": [
+        "Ante un fallo de auditoría o de aislamiento, detener la ampliación. Deshabilitar el piloto o volver a la versión anterior sin borrar incidencias ni historial."
+      ]
+    }
+  ]
+}
