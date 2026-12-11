@@ -28,9 +28,9 @@
 
 [![Modelo relacional de SQL Server: Users es autor de Tickets y Comments; Tickets contiene de cero a muchos Comments.](assets/modelo-er-sql.svg)](assets/modelo-er-sql.svg)
 
-[Ampliar SVG](assets/modelo-er-sql.svg) · [Visor interactivo Archify](assets/modelo-er-sql.html) · [Fuente JSON](assets/modelo-er-sql.json) · [DDL real](schema.sql)
+[Ampliar SVG](assets/modelo-er-sql.svg) · [Fuente JSON](assets/modelo-er-sql.json) · [DDL real](schema.sql)
 
-Para interactuar con el modelo, abre `db/assets/modelo-er-sql.html` en el navegador desde el clon. El visor no necesita servidor ni SQL Server. Este diagrama representa las tres tablas T-SQL, no el modelo SQLite del atlas de la aplicación.
+Este diagrama representa las tres tablas del ejercicio de SQL Server, no el modelo SQLite de la aplicación.
 
 | Tabla | Claves y reglas |
 |---|---|
