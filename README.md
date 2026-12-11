@@ -1,37 +1,81 @@
+<div align="center">
+
+<img src="assets/tecnova-readme.svg" alt="" width="800">
+
 # Tecnova Helpdesk
 
-**Una incidencia, una conversación y un límite de acceso claro.** El solicitante registra el problema, comparte el ticket con soporte cuando lo necesita y puede retirar ese acceso sin perder las respuestas.
+**Prueba técnica Full Stack · Mesa de ayuda**
 
-![ASP.NET Core 8 · Angular 21 · EF Core 8 · SQLite](assets/stack.svg)
+Registra incidencias, conversa con soporte y decide quién puede acceder a cada ticket.
 
-[![Reproducir la demostración de Tecnova Helpdesk: dashboard del solicitante](assets/portada-video.png)](assets/tecnova-demo-optimizada.mp4)
+<p>
+  <img src="assets/readme-badges/dotnet.svg" alt=".NET 8">
+  <img src="assets/readme-badges/csharp.svg" alt="C#">
+  <img src="assets/readme-badges/angular.svg" alt="Angular 21">
+  <img src="assets/readme-badges/typescript.svg" alt="TypeScript">
+  <img src="assets/readme-badges/tailwind.svg" alt="Tailwind CSS">
+  <img src="assets/readme-badges/ef-core.svg" alt="EF Core 8">
+  <img src="assets/readme-badges/sqlite.svg" alt="SQLite">
+  <img src="assets/readme-badges/sql-server.svg" alt="SQL Server · ejercicio independiente">
+</p>
 
-**[Ver video de demostración · 1:19](assets/tecnova-demo-optimizada.mp4)**
+[Demostración](#demo) · [Capturas](#capturas) · [Quick Start](#quick-start) · [Arquitectura](#arquitectura) · [Pruebas](#resultados-de-pruebas) · [Entregables](#entregables)
 
-Una incidencia de conectividad en recepción recorre el ciclo completo: alta, solicitud de ayuda, colaboración, denegación de acceso a un tercero, resolución y revocación de permisos. La miniatura abre el archivo MP4; si el visor no lo reproduce, descárgalo. [Reproducir el recorrido](#recorrido).
+<p><strong>183 pruebas automatizadas aprobadas</strong><br>
+137 .NET · 46 Angular · 13 operaciones API · 9 diagramas interactivos</p>
+
+</div>
+
+<a name="demo"></a>
+
+## 🎬 Demostración
+
+[![Ver demostración del Helpdesk: dashboard y recorrido de una incidencia en 1 minuto y 19 segundos](assets/portada-video.png)](assets/tecnova-demo-optimizada.mp4)
+
+**[Abrir video · 1:19](assets/tecnova-demo-optimizada.mp4)** · Si el visor no lo reproduce, descarga el MP4.
+
+Una incidencia de conectividad en recepción, de principio a fin: el solicitante la registra, concede acceso a soporte, conversa y conserva el historial después de retirar ese acceso. La demo usa datos sintéticos.
+
+## Capturas
+
+<p align="center">
+  <a href="docs/ui-screenshots/dashboard-1440.png"><img src="docs/ui-screenshots/dashboard-1440.png" width="405" alt="Dashboard de escritorio con total, críticos activos, distribuciones y tickets recientes"></a>
+  <a href="docs/ui-screenshots/bandeja-1440.png"><img src="docs/ui-screenshots/bandeja-1440.png" width="405" alt="Bandeja de escritorio con búsqueda, filtros, estados, prioridades y paginación"></a>
+</p>
+
+<p align="center"><sub>Dashboard y bandeja de escritorio. Selecciona una captura para abrirla a tamaño completo.</sub></p>
+
+<p align="center">
+  <a href="docs/ui-screenshots/conversacion-390.png"><img src="docs/ui-screenshots/conversacion-390.png" width="228" alt="En móvil, el detalle muestra comentarios identificados como Soporte y Solicitante, y las acciones del propietario"></a>
+  <br><sub>Conversación móvil · 390 px</sub>
+</p>
+
+<a name="recorrido"></a>
+
+## Funcionalidades
+
+| Desde la mesa de ayuda | Qué puedes hacer |
+|---|---|
+| **Dashboard** | Consultar el total, los críticos activos, la distribución por estado y prioridad y los cinco tickets recientes. Solo se cuentan tickets visibles para tu cuenta. |
+| **Tickets y bandeja** | Crear y editar tus incidencias, avanzar su estado y encontrarlas por título o descripción, con filtros de estado y prioridad y paginación. |
+| **Conversación y soporte** | Compartir un ticket con soporte para que lo consulte y comente. Retirar su acceso no elimina las respuestas. |
+| **Acceso seguro y vista móvil** | El servidor verifica permisos por operación. La interfaz se adapta al móvil y distingue la autoría con texto, no solo con color. |
 
 ## Quick Start
 
-Windows con **PowerShell 7.4+**, SDK compatible con `net8.0`, runtimes **.NET 8 y ASP.NET Core 8**, **Node 24** (o 22.12+ de la rama 22) y npm. Git solo es necesario para clonar. La primera instalación descarga desde **nuget.org** y **registry.npmjs.org**. SQLite viene con la aplicación; no instales un servidor SQL para el Helpdesk.
+**Requisitos:** Windows, **PowerShell 7.4+**, SDK compatible con `net8.0`, runtimes .NET 8 y ASP.NET Core 8, Node 24 (o 22.12+ de la rama 22) y npm. Git solo es necesario para clonar. La primera instalación requiere acceso a `nuget.org` y `registry.npmjs.org`. El Helpdesk usa SQLite; no necesita SQL Server.
 
-**Obtén una copia nueva.** Si recibiste el ZIP, extráelo y abre PowerShell en la carpeta que contiene este README. Si recibiste un repositorio Git local o una URL, ejecuta:
-
-```powershell
-$origen = Read-Host 'Ruta o URL del repositorio facilitado para la evaluación'
-git clone --no-hardlinks -- "$origen" Tecnova-evaluacion
-cd Tecnova-evaluacion
-```
-
-**Arranque automatizado** (recomendado), desde la raíz:
+El repositorio es privado: necesitas acceso autorizado en GitHub. Si recibiste el ZIP, extráelo y abre PowerShell en la carpeta que contiene este README.
 
 ```powershell
-./scripts/Start-Helpdesk.ps1
-./scripts/Test-Helpdesk.ps1
-# Al terminar la evaluación:
-./scripts/Stop-Helpdesk.ps1
+git clone https://github.com/lokomurdok89/Tecnova-Helpdesk.git
+cd Tecnova-Helpdesk
 ```
 
-**¿Vacío o con muestra?** El comando anterior inicia sin tickets en una copia nueva. Para explorar KPIs y colaboración con datos sintéticos, elige en su lugar:
+### Con datos de muestra · recomendado
+
+> [!TIP]
+> Para ver el dashboard y la colaboración desde el primer inicio, usa **`-SampleData`**. Una base nueva de muestra contiene 300 tickets y 900 comentarios sintéticos en su propia SQLite.
 
 ```powershell
 ./scripts/Start-Helpdesk.ps1 -SampleData
@@ -40,11 +84,51 @@ cd Tecnova-evaluacion
 ./scripts/Stop-Helpdesk.ps1 -SampleData
 ```
 
-La muestra inicial contiene 300 tickets y 900 comentarios sintéticos. Usa su propia SQLite, separada de la normal y de la manual. No alimenta una base preexistente ni se activa en producción. En la misma copia solo puede estar activa una modalidad automatizada: detén la anterior con su comando de parada antes de cambiar. Para usar ambas a la vez, usa dos clones y puertos distintos. Si un servicio ajeno ocupa los puertos predeterminados, indica otros con `-ApiPort` y `-WebPort`.
+### Sin tickets de muestra
 
-[Angular · login](http://127.0.0.1:4200/login) · [API · salud](http://127.0.0.1:5080/health/live) · [Swagger UI](http://127.0.0.1:5080/swagger/) · [OpenAPI JSON](http://127.0.0.1:5080/swagger/v1/swagger.json).
+```powershell
+./scripts/Start-Helpdesk.ps1
+./scripts/Test-Helpdesk.ps1
+# Al terminar:
+./scripts/Stop-Helpdesk.ps1
+```
 
-El arranque compila Angular y .NET, aplica las migraciones e inicializa las cuentas en loopback. Si los puertos están ocupados, indica por ejemplo `-ApiPort 5581 -WebPort 5580`. Repetir el arranque con los mismos puertos verifica la instancia; pararla conserva la SQLite en `artifacts/helpdesk-local/`. No uses `-Offline` la primera vez. Si la restauración falla, verifica los runtimes y el acceso a los registros antes de reintentar.
+Desde la raíz, el arranque compila Angular y .NET, aplica las migraciones e inicializa las cuentas de demo en loopback. Cada modalidad conserva su SQLite bajo `artifacts/helpdesk-local/`; la muestra no carga datos en la base normal ni en producción. Detén la modalidad activa antes de cambiarla. Para ejecutar ambas a la vez, usa dos clones y puertos distintos. Si hay conflicto con otro servicio, indica `-ApiPort 5581 -WebPort 5580`. No uses `-Offline` en la primera ejecución.
+
+**Al abrir:** [Angular · login](http://127.0.0.1:4200/login) · [API · salud](http://127.0.0.1:5080/health/live) · [Swagger UI](http://127.0.0.1:5080/swagger/) · [OpenAPI JSON](http://127.0.0.1:5080/swagger/v1/swagger.json).
+
+### Cuentas de demostración
+
+| Cuenta | Identificador | Para qué usarla |
+|---|---|---|
+| Solicitante A | `primera@example.test` | Crear la incidencia y conceder o retirar soporte. |
+| Soporte | `demo.support` | Consultar y comentar el ticket asignado en otra sesión. |
+| Solicitante B | `segunda@example.test` | Verificar que una cuenta distinta no ve el ticket de A. |
+
+Contraseña pública de las tres cuentas: `1234567890`, **solo para la demo local**. El [seed](backend/src/Helpdesk.Infrastructure/Persistence/Seeders/DataSeeder.cs) no restablece cuentas existentes. La [configuración Demo](backend/src/Helpdesk.Api/appsettings.Demo.json) no guarda la firma JWT en Git: se genera al iniciar y, tras reiniciar, debes iniciar sesión otra vez.
+
+## 🤖 AI-Assisted Setup
+
+Copia este prompt en un agente con terminal. La aplicación no necesita plugins ni configuraciones globales de agentes.
+
+```text
+Instala Tecnova Helpdesk para evaluación local. Usa la ruta Git, URL o ZIP que
+te facilité. Si no la tienes, pídemela; no inventes un remoto. Clona en una
+carpeta nueva (o extrae el ZIP) y lee README.md y AGENTS.md de esa copia.
+Verifica Windows, PowerShell, .NET 8, Node y npm según Quick Start. No instales
+herramientas sin permiso. Pregúntame si quiero iniciar sin tickets o con una muestra sintética. Si elijo muestra, añade -SampleData a los scripts Start, Test y Stop; si no, omítelo. En la raíz ejecuta ./scripts/Start-Helpdesk.ps1 con
+acceso a NuGet y npm. Si los puertos están ocupados, elige dos puertos libres
+con -ApiPort y -WebPort, sin detener servicios ajenos. Usa solo loopback.
+Ejecuta ./scripts/Test-Helpdesk.ps1: comprueba Angular, API, Swagger y acceso
+de las tres cuentas a sus dashboards. Déjala funcionando. Informa las URLs,
+los usuarios, dónde está su clave pública y cómo ejecutar Stop-Helpdesk.ps1.
+No cambies código ni políticas, no borres datos y no imprimas JWT ni firmas.
+Si algo falla, indica el paso y el error sin secretos; no declares éxito.
+Si eliges clonar desde GitHub, usa este remoto autorizado (requiere acceso):
+https://github.com/lokomurdok89/Tecnova-Helpdesk.git
+```
+
+## Instalación manual
 
 <details>
 <summary><strong>Instalación manual: comandos para dos terminales</strong></summary>
@@ -90,59 +174,20 @@ Si escoges otro puerto API, cambia también el origen del proxy. En modo manual,
 
 </details>
 
-## AI-Assisted Setup
+## Arquitectura
 
-Copia este prompt en un agente con terminal. La aplicación no necesita plugins ni configuraciones globales de agentes.
+[![Mapa general: solicitante o soporte, Angular, API ASP.NET Core y persistencia EF Core con SQLite](docs/architecture/atlas/general.svg)](docs/architecture/atlas/general.html)
 
-```text
-Instala Tecnova Helpdesk para evaluación local. Usa la ruta Git, URL o ZIP que
-te facilité. Si no la tienes, pídemela; no inventes un remoto. Clona en una
-carpeta nueva (o extrae el ZIP) y lee README.md y AGENTS.md de esa copia.
-Verifica Windows, PowerShell, .NET 8, Node y npm según Quick Start. No instales
-herramientas sin permiso. Pregúntame si quiero iniciar sin tickets o con una muestra sintética. Si elijo muestra, añade -SampleData a los scripts Start, Test y Stop; si no, omítelo. En la raíz ejecuta ./scripts/Start-Helpdesk.ps1 con
-acceso a NuGet y npm. Si los puertos están ocupados, elige dos puertos libres
-con -ApiPort y -WebPort, sin detener servicios ajenos. Usa solo loopback.
-Ejecuta ./scripts/Test-Helpdesk.ps1: comprueba Angular, API, Swagger y acceso
-de las tres cuentas a sus dashboards. Déjala funcionando. Informa las URLs,
-los usuarios, dónde está su clave pública y cómo ejecutar Stop-Helpdesk.ps1.
-No cambies código ni políticas, no borres datos y no imprimas JWT ni firmas.
-Si algo falla, indica el paso y el error sin secretos; no declares éxito.
-```
+**[Explorar los nueve diagramas Archify](docs/architecture/atlas/index.html)** · [Decisiones backend](docs/backend-decisions.md) · [Notas Angular](docs/frontend-notes.md). Si GitHub muestra el HTML como texto, abre el visor desde el clon.
 
-## Usuarios de demostración
+- **Clean Architecture.** La API adapta HTTP; Application coordina casos de uso; Domain protege las reglas; Infrastructure conecta EF Core con SQLite. Domain no depende de los adaptadores.
+- **CQRS, MediatR y FluentValidation.** Consultas y comandos tienen responsabilidades distintas. MediatR despacha los casos de uso y FluentValidation comprueba las entradas antes de ejecutarlos.
+- **Angular.** Los contenedores coordinan navegación, estado y HTTP. Los componentes de presentación reutilizan tabla, paginación, tarjetas de métricas y partes de la conversación.
 
-| Usuario | Correo o identificador para entrar | Contraseña de demo | Capacidades | Escenario |
-|---|---|---|---|---|
-| Solicitante A | `primera@example.test` | `1234567890` | Crea, edita y cierra sus tickets; concede o retira soporte. | Propietario de la incidencia de recepción. |
-| Soporte | `demo.support` (alias, no correo) | `1234567890` | Lee y comenta únicamente tickets asignados; no los edita ni cambia el estado. | Responde desde una sesión independiente. |
-| Solicitante B | `segunda@example.test` | `1234567890` | Gestiona sus propios tickets, no los de A. | No ve el ticket ajeno en la bandeja ni por su enlace. |
+[Contrato de las 13 operaciones](docs/architecture/README.md#contrato-http) · [Swagger local](http://127.0.0.1:5080/swagger/)
 
-El [seed](backend/src/Helpdesk.Infrastructure/Persistence/Seeders/DataSeeder.cs) crea solo cuentas ausentes: **no restablece contraseñas**. La clave es pública exclusivamente para la demo local. El alias no decide la asignación: el servidor exige **una única cuenta habilitada con rol Support**; con cero o varias devuelve `409` sin modificar el ticket.
-
-Las cuentas se configuran en [appsettings.Demo.json](backend/src/Helpdesk.Api/appsettings.Demo.json). La firma JWT se genera al arrancar; no está en Git. Tras reiniciar debes volver a iniciar sesión.
-
-<a id="recorrido"></a>
-
-## Recorrido del producto
-
-1. **Solicitante A:** crea una incidencia. En la bandeja puedes buscar por título o descripción, filtrar por estado o prioridad y cambiar de página. Abre el detalle y solicita soporte.
-2. **Soporte:** en otra sesión, encuentra el ticket asignado y responde. Puede leer y comentar, pero no editar ni cambiar el estado.
-3. **Solicitante B:** no ve la incidencia de A, ni siquiera con el enlace directo. A puede avanzar de Open a InProgress, Resolved y Closed, y retirar el soporte. La conversación se conserva; soporte ya no puede abrir el recurso.
-4. **Dashboard:** solo cuenta tickets visibles. Un crítico activo tiene prioridad Critical y estado Open o InProgress. Las distribuciones son por estado y prioridad; los cinco recientes se ordenan por creación UTC e ID. Una base nueva no contiene los tickets sintéticos del video.
-
-[![Bandeja de tickets](docs/ui-screenshots/bandeja-1440.png)](docs/ui-screenshots/bandeja-1440.png)
-
-[Ver dashboard de escritorio](docs/ui-screenshots/dashboard-1440.png) · [Ver conversación en móvil](docs/ui-screenshots/conversacion-390.png)
-
-## Arquitectura y seguridad
-
-[![Mapa del Helpdesk: Angular, API y persistencia](docs/architecture/atlas/general.svg)](docs/architecture/atlas/general.html)
-
-**[Explorar los nueve diagramas Archify](docs/architecture/atlas/index.html)** · [Decisiones backend](docs/backend-decisions.md) · [Notas frontend](docs/frontend-notes.md) · [Matriz de permisos por recurso](docs/architecture/README.md#seguridad). Si el visor del repositorio muestra el HTML como texto, abre el archivo desde el clon con tu navegador.
-
-La API adapta HTTP; Application coordina casos de uso con MediatR y FluentValidation, Domain protege las reglas e Infrastructure implementa la persistencia con EF Core/SQLite. Las referencias de compilación son Api → Application e Infrastructure; Infrastructure → Application y Domain; Application → Domain. Angular guarda el JWT en memoria. La API resuelve permisos en cada operación: `401` sin autenticación, `404` para un recurso ajeno o inexistente y `403` para una operación prohibida sobre un ticket visible. No es una configuración de producción.
-
-**Ejemplo de la API.** Con una sesión de solicitante, crea un ticket y búscalo en su bandeja. El JWT va en la cabecera, nunca en la URL; el servidor toma del token la identidad del creador.
+<details>
+<summary>Ejemplo HTTP: crear y filtrar tickets</summary>
 
 ```http
 POST /api/tickets
@@ -155,38 +200,74 @@ GET /api/tickets?status=Open&priority=High&page=1&pageSize=10
 Authorization: Bearer <token-local>
 ```
 
-[Contrato y operaciones](docs/architecture/README.md#contrato-http) · [Swagger local](http://127.0.0.1:5080/swagger/)
+</details>
 
-## Cumplimiento del examen
+## Seguridad
 
-| Tarea | Entregable | Evidencia |
-|---|---|---|
-| Backend · implementado | Tickets, comentarios, validación, seguridad y migraciones | [Controladores](backend/src/Helpdesk.Api/Controllers/), [decisiones y trade-offs](docs/backend-decisions.md), [tests](backend/tests/) |
-| Frontend · implementado | Listado, filtros, formularios, detalle, estados, errores y diseño responsive | [Features](frontend/src/app/features/), [capturas](docs/ui-screenshots/), [estructura y tres mejoras futuras](docs/frontend-notes.md) |
-| SQL · ejecutado | DDL y cardinalidades, cuatro consultas y dos índices | [Ejercicio y reproducción](db/README.md), [planes e IO medidos](db/README.md#resultados-medidos) |
-| Logística · propuesta | Requisitos, portal Java, auditoría, dos ADR y sprint | [Caso, decisiones y planificación](docs/logistics/README.md) |
+Angular conserva el **JWT en memoria** y lo envía en la cabecera HTTP, nunca en la URL. La API verifica la identidad y el rol vigente (**RBAC**), y comprueba el acceso al ticket en cada operación. Cambiar un ID en la URL no otorga acceso (**IDOR/BOLA**): se devuelve `404` si el recurso es ajeno o no existe; `403` si el recurso es visible pero la acción no está permitida; `401` sin autenticación válida.
 
-[Enunciado original](docs/Examen_Tecnico_Fullstack_NET_Frontend.md). El apartado práctico exige .NET 8. Las decisiones, notas de frontend, diagramas y caso de análisis están en `docs/`; las capturas en `docs/ui-screenshots/`. Dashboard y colaboración son ampliaciones del producto; logística es solo un caso documental.
+| Rol respecto al ticket | Leer y comentar | Editar, cambiar estado y gestionar soporte |
+|---|:---:|:---:|
+| Propietario | Sí | Sí |
+| Soporte asignado | Sí | No |
+| Otra cuenta o soporte sin asignación | No | No |
 
-## Ejercicio SQL
+El propietario puede asignar y revocar el acceso sin cambiar la autoría. La asignación requiere una única cuenta **Support** habilitada; con cero o varias, la API devuelve `409` sin modificar el ticket. La misma restricción de visibilidad delimita bandeja, totales, críticos activos, distribuciones y recientes. Un crítico activo es un ticket crítico abierto o en progreso.
 
-**SQL Server / T-SQL**, independiente de la SQLite del producto. Incluye [DDL](db/schema.sql), [consultas](db/queries.sql), [índices](db/indexes.sql) y [benchmark reproducible](db/benchmark.sql). En el escenario medido, las lecturas lógicas pasaron de **1.429 a 83**; no se atribuye ese resultado a la API.
+[Matriz completa de permisos](docs/architecture/README.md#seguridad)
+
+<a name="resultados-de-pruebas"></a>
+
+## 🧪 Pruebas
+
+Resultados de la revisión funcional: no son porcentajes de cobertura ni resultados de un CI publicado.
+
+| Suite | Resultados verificados |
+|---|---|
+| **.NET** | 137 aprobadas: 40 de dominio, 6 de infraestructura y 91 de API. |
+| **Angular** | 46 aprobadas en 11 suites: navegación, formularios, errores y capacidades por rol. |
+| **Flujo integrado** | Tres sesiones sobre Angular, Kestrel y SQLite verificaron persistencia del comentario, aislamiento y revocación. [Evidencia E2E](assets/evidencia-e2e.json). |
+
+Para reproducir después de instalar dependencias:
+
+```powershell
+# En backend/
+dotnet test Helpdesk.sln -c Release
+
+# En frontend/
+npm.cmd run check:structure
+npm.cmd run build
+npm.cmd test
+```
+
+`Test-Helpdesk.ps1` verifica disponibilidad, las 13 operaciones de Swagger y los tres inicios de sesión. No sustituye las suites ni altera tickets.
+
+<a name="entregables"></a>
+
+## Entregables de la prueba técnica
+
+| Tarea del examen | Evidencia |
+|---|---|
+| **Backend · implementado** | [`backend/`](backend/) · [Controladores](backend/src/Helpdesk.Api/Controllers/) · [Decisiones y trade-offs](docs/backend-decisions.md) · [Pruebas](backend/tests/) |
+| **Frontend · implementado** | [`frontend/`](frontend/) · [Funcionalidades](frontend/src/app/features/) · [Estructura y mejoras futuras](docs/frontend-notes.md) |
+| **Base de datos · ejecutado** | [`db/`](db/) · [Modelo, consultas e índices](db/README.md) · [Planes e IO medidos](db/README.md#resultados-medidos) |
+| **Análisis de negocio · propuesta** | [`docs/`](docs/) · [Caso logístico, ADR y sprint](docs/logistics/README.md) |
+
+[Enunciado original](docs/Examen_Tecnico_Fullstack_NET_Frontend.md). El apartado práctico exige .NET 8. Dashboard y colaboración son ampliaciones del Helpdesk; logística es un caso documental, no una funcionalidad implementada.
+
+## Ejercicio SQL Server
+
+**De 1.429 a 83 lecturas lógicas** en el escenario medido en SQL Server. Es un resultado de laboratorio independiente: no es una medida de la API ni de SQLite, ni una garantía para otra distribución de datos.
+
+El ejercicio entrega [DDL y restricciones](db/schema.sql), [cuatro consultas parametrizadas](db/queries.sql), [dos índices](db/indexes.sql) y un [benchmark reproducible](db/benchmark.sql). Las consultas cubren el listado filtrado y paginado, el top de creadores del último mes, la búsqueda por subcadena y los tickets atrasados no cerrados.
 
 [Modelo entidad–relación (SVG)](docs/architecture/models/sql-er.svg) · [Resultados y planes](db/README.md#resultados-medidos)
 
-## Calidad y pruebas automatizadas
+## Caso logístico
 
-| Área | Evidencia de la revisión funcional | Qué demuestra |
-|---|---:|---|
-| .NET | **137 aprobadas**: 40 dominio · 6 infraestructura · 91 API | Reglas, SQLite y contrato HTTP, incluidas pruebas negativas de autorización. |
-| Angular | **46 aprobadas** en 11 suites | Navegación, formularios, errores, recuperación y capacidades por rol. |
-| Flujo integrado | 3 sesiones sobre Angular, Kestrel y SQLite | Comentario persistido, aislamiento y revocación. Un `404` protege la existencia del recurso; un `403` impide editar o cambiar el estado a soporte. |
+Propuesta para registrar, priorizar y auditar incidencias de entregas fallidas. Los dos ADR justifican un monolito modular con transacción local y un adaptador de solo lectura para el portal Java. El plan Scrum cubre un sprint de dos semanas, con historias, criterios y riesgos. No se inspeccionó ni se modificó el portal legado.
 
-Resultados de la revisión funcional, no porcentajes de cobertura. Para reproducir tras instalar: en `backend/`, `dotnet test Helpdesk.sln -c Release`; en `frontend/`, `npm.cmd run check:structure`, `npm.cmd run build` y `npm.cmd test`. El [recorrido integrado](assets/evidencia-e2e.json) se midió sobre datos de demostración. `Test-Helpdesk.ps1` verifica disponibilidad, las 13 operaciones de Swagger y los tres logins; no sustituye las suites ni altera tickets.
-
-## Caso logístico: ADR y Scrum
-
-[Leer el caso completo](docs/logistics/README.md) · [Abrir el diagrama](docs/architecture/atlas/logistica.html). La propuesta aborda entregas fallidas, responsables y auditoría: monolito modular y transacción local, con un adaptador de lectura para el portal Java. Incluye supuestos, riesgos y un sprint de dos semanas; no afirma haber inspeccionado ni modificado el sistema legado.
+[Caso, ADR y planificación del sprint](docs/logistics/README.md) · [Diagrama de la propuesta](docs/architecture/atlas/logistica.html)
 
 ## Autor
 
