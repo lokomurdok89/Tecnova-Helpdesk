@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" width="200" height="30">
+  <title>SQL Server 2025 LocalDB</title>
+  <rect x=".5" y=".5" width="199" height="29" rx="7" fill="#f1f7f4" stroke="#a3bcb3"/>
+  <g fill="none" stroke="#175349" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="18" cy="10" rx="7" ry="3"/>
+    <path d="M11 10v10c0 1.65 3.13 3 7 3s7-1.35 7-3V10m-14 5c0 1.65 3.13 3 7 3s7-1.35 7-3"/>
+  </g>
+  <text x="36" y="19.7" fill="#163e35" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="650">SQL Server 2025 LocalDB</text>
+</svg>

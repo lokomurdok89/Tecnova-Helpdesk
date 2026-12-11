@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Transición propuesta · módulo de incidencias",
+    "locale": "es",
+    "output": "roadmap-logistica.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "release",
+      "label": "De descubrimiento a operación"
+    }
+  ],
+  "mainPath": [
+    "discovery",
+    "contract",
+    "design",
+    "mvp",
+    "verify",
+    "staging",
+    "uat",
+    "pilot",
+    "release",
+    "operate"
+  ],
+  "nodes": [
+    {
+      "id": "discovery",
+      "lane": "release",
+      "col": 0,
+      "type": "external",
+      "label": "01 · Descubrir Java",
+      "sublabel": "Inventario y lectura"
+    },
+    {
+      "id": "contract",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "02 · Contratos y dependencias",
+      "sublabel": "Identidad, datos y fallos"
+    },
+    {
+      "id": "design",
+      "lane": "release",
+      "col": 0,
+      "type": "database",
+      "label": "03 · Arquitectura y datos",
+      "sublabel": "Auditoría transaccional"
+    },
+    {
+      "id": "mvp",
+      "lane": "release",
+      "col": 0,
+      "type": "backend",
+      "label": "04 · Construir el MVP",
+      "sublabel": "Registro y seguimiento"
+    },
+    {
+      "id": "verify",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "05 · Probar el incremento",
+      "sublabel": "Positivos y negativos"
+    },
+    {
+      "id": "staging",
+      "lane": "release",
+      "col": 0,
+      "type": "cloud",
+      "label": "06 · Preparar staging",
+      "sublabel": "Datos sintéticos"
+    },
+    {
+      "id": "uat",
+      "lane": "release",
+      "col": 0,
+      "type": "frontend",
+      "label": "07 · UAT por rol",
+      "sublabel": "Operador y supervisor"
+    },
+    {
+      "id": "pilot",
+      "lane": "release",
+      "col": 0,
+      "type": "frontend",
+      "label": "08 · Marcha blanca",
+      "sublabel": "Ámbito piloto"
+    },
+    {
+      "id": "release",
+      "lane": "release",
+      "col": 0,
+      "type": "cloud",
+      "label": "09 · Desplegar por etapas",
+      "sublabel": "Ampliación reversible"
+    },
+    {
+      "id": "operate",
+      "lane": "release",
+      "col": 0,
+      "type": "security",
+      "label": "10 · Estabilizar y revertir",
+      "sublabel": "Observabilidad y rollback"
+    }
+  ],
+  "edges": [
+    {
+      "id": "discovery_contract",
+      "from": "discovery",
+      "to": "contract",
+      "variant": "emphasis"
+    },
+    {
+      "id": "contract_design",
+      "from": "contract",
+      "to": "design",
+      "variant": "emphasis"
+    },
+    {
+      "id": "design_mvp",
+      "from": "design",
+      "to": "mvp",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mvp_verify",
+      "from": "mvp",
+      "to": "verify",
+      "variant": "security"
+    },
+    {
+      "id": "verify_staging",
+      "from": "verify",
+      "to": "staging",
+      "variant": "emphasis"
+    },
+    {
+      "id": "staging_uat",
+      "from": "staging",
+      "to": "uat",
+      "variant": "emphasis"
+    },
+    {
+      "id": "uat_pilot",
+      "from": "uat",
+      "to": "pilot",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pilot_release",
+      "from": "pilot",
+      "to": "release",
+      "variant": "emphasis"
+    },
+    {
+      "id": "release_operate",
+      "from": "release",
+      "to": "operate",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Límite del legado",
+      "items": [
+        "Java sigue como fuente de la entrega. Solo lectura autorizada, sin reemplazo ni escritura.",
+        "Sin contrato confirmado no se declara integrada la solución."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Antes de ampliar",
+      "items": [
+        "Aceptar UAT y validar señales de la marcha blanca. Pausar si hay fallos de aislamiento, auditoría o disponibilidad.",
+        "Migración histórica no aprobada: solo se considerará con validación, reconciliación y reversibilidad."
+      ]
+    }
+  ]
+}
